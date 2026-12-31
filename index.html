@@ -52,11 +52,22 @@
       <div><strong>My Dear Parent</strong><span>Your AI companion</span></div>
       <span class="sample">Sample</span>
     </div>
-    <div class="call-pill">
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
-      Morning call · 3 min
+    <div class="call-audio">
+      <button class="call-pill" id="call-play" type="button" aria-describedby="call-caption">
+        <span class="audio-icon" aria-hidden="true">
+          <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+          <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+        </span>
+        <span class="audio-label"><span id="call-action">Play</span> morning call</span>
+        <span class="audio-time" id="call-time">1:05</span>
+        <span class="audio-progress" aria-hidden="true"><span id="call-progress"></span></span>
+      </button>
+      <audio id="call-audio" preload="metadata" playsinline><source src="assets/morning-call-sample.mp3" type="audio/mpeg"></audio>
+      <p class="audio-caption" id="call-caption">Sample call. Voices and names are illustrative.</p>
+      <p class="audio-caption" id="call-error" role="status" hidden></p>
+      <noscript><p class="audio-caption"><a href="assets/morning-call-sample.mp3">Listen to the sample call</a></p></noscript>
     </div>
-    <p class="msg companion">Good morning, June! This is My Dear Parent. Did those tomato seedlings ever come up?</p>
+    <p class="msg companion">Calling from My Dear Parent. Good morning, June! Did those tomato seedlings ever come up?</p>
     <p class="msg parent">Two of them did! The rest are taking their time.</p>
     <p class="msg companion">Tomatoes do like to keep us waiting. Save me a story about the first ripe one.</p>
     <div class="divider">Later that day, by text</div>
@@ -86,6 +97,7 @@
     <li>Friendly calls, texts, and emails</li>
     <li>Everyday reminders for appointments, errands, and small to-dos</li>
     <li>Hands-on help with scams</li>
+    <li>Remembers what your parent shares</li>
     <li>A weekly note for you</li>
   </ul>
   <div class="cards">
@@ -109,6 +121,16 @@
       <h3>Reminders for everyday things</h3>
       <p>Your companion reminds your parent by call or text about appointments, errands, and small to-dos. These are everyday reminders only, never medication reminders.</p>
     </article>
+  </div>
+  <div class="memory">
+    <div>
+      <p class="eyebrow">Over time</p>
+      <h3>It gets to know them.</h3>
+    </div>
+    <div>
+      <p>Every call builds on the last, so it remembers the grandkids' names, the garden, and what's coming up this week. As your parent shares more, conversations become more personal, and the weekly notes give you a clearer picture of their everyday life.</p>
+      <p class="memory-note">It remembers the everyday details your parent shares. It can still forget or mix something up, and your parent can correct it.</p>
+    </div>
   </div>
 </section>
 

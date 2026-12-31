@@ -29,6 +29,51 @@
     }
   });
 
+  const callAudio = document.getElementById("call-audio");
+  const callPlay = document.getElementById("call-play");
+  if (callAudio && callPlay) {
+    const action = document.getElementById("call-action");
+    const time = document.getElementById("call-time");
+    const progress = document.getElementById("call-progress");
+    const error = document.getElementById("call-error");
+    const format = (seconds) => {
+      const s = Math.max(0, Math.round(seconds));
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    };
+    const update = () => {
+      const duration = Number.isFinite(callAudio.duration) && callAudio.duration > 0 ? callAudio.duration : 65;
+      const current = callAudio.currentTime || 0;
+      const playing = !callAudio.paused && !callAudio.ended;
+      callPlay.classList.toggle("is-playing", playing);
+      action.textContent = playing ? "Pause" : "Play";
+      time.textContent = current > 0 && !callAudio.ended ? format(Math.min(current, duration)) + " / " + format(duration) : format(duration);
+      progress.style.width = (Math.min(100, current / duration * 100)) + "%";
+    };
+    const failed = () => {
+      update();
+      error.textContent = "The sample couldn't play. Please tap Play to try again.";
+      error.hidden = false;
+    };
+    callPlay.addEventListener("click", () => {
+      error.hidden = true;
+      if (!callAudio.paused && !callAudio.ended) {
+        callAudio.pause();
+      } else {
+        if (callAudio.ended) callAudio.currentTime = 0;
+        try {
+          const result = callAudio.play();
+          if (result && typeof result.catch === "function") result.catch(failed);
+        } catch (e) {
+          failed();
+        }
+      }
+    });
+    ["play", "pause", "timeupdate", "loadedmetadata", "ended"].forEach((event) => callAudio.addEventListener(event, update));
+    callAudio.addEventListener("ended", () => { callAudio.currentTime = 0; update(); });
+    callAudio.addEventListener("error", failed);
+    update();
+  }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     status.textContent = "";

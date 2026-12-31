@@ -119,3 +119,22 @@ details p{margin:12px 0 0;color:#51463b}
 .proof{padding:60px 0}
 .founder-story{font-size:20px}
 }
+
+.call-audio{margin-bottom:16px}
+.call-pill{position:relative;overflow:hidden;width:100%;justify-content:flex-start;min-height:48px;padding:6px 14px 8px 7px;margin-bottom:6px;border:1px solid #c9dacc;font-family:inherit;cursor:pointer;touch-action:manipulation;text-align:left}
+.call-pill:hover{background:#dbe7d8;border-color:#28594d}
+.audio-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#2d5d51;color:#fff}
+.audio-label{flex:1;line-height:1.3}
+.audio-time{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.icon-pause{display:none}
+.call-pill.is-playing .icon-play{display:none}
+.call-pill.is-playing .icon-pause{display:block}
+.audio-progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:#d5e2d2}
+#call-progress{display:block;width:0;height:100%;background:#2d5d51}
+.audio-caption{font-size:12px;line-height:1.4;color:#66594b;margin:0 0 0 4px}
+.memory{display:grid;gap:14px;margin-top:20px;padding:26px;border-radius:20px;background:#e7eee5;color:#243f36}
+.memory p:last-child{margin-bottom:0}
+.memory h3{font-size:clamp(27px,5vw,34px);margin-bottom:0}
+.memory .eyebrow{color:#28594d;margin-bottom:0}
+.memory .memory-note{font-size:14px;color:#3e554b}
+@media(min-width:760px){.memory{grid-template-columns:.8fr 1.2fr;gap:40px;padding:34px;align-items:start}}
