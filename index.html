@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://mdp-sample-call-production.up.railway.app; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Dear Parent | A companion for your mom or dad</title>
 <meta name="description" content="My Dear Parent is a companion for your mom or dad. Our warm AI companion calls and texts your parent and sends you a weekly note. Try My Dear Parent free for a week, then from $19/month. When something looks like a scam, the companion explains the red flags, helps check the real way, and alerts the family right away if money or passwords may be involved.">
@@ -21,9 +21,9 @@
 <link rel="icon" href="assets/my-dear-parent-icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=5">
 <script src="assets/config.js" defer></script>
-<script src="assets/site.js?v=2" defer></script>
+<script src="assets/site.js?v=3" defer></script>
 </head>
 <body>
 <div id="review" class="review">Preview, not live yet.</div>
@@ -51,6 +51,30 @@
       <img class="avatar" src="assets/my-dear-parent-icon.svg" alt="" width="44" height="44">
       <div><strong>My Dear Parent</strong><span>Your AI companion</span></div>
       <span class="sample">Sample</span>
+    </div>
+    <div class="sample-call" id="sample-call">
+      <p class="sample-call-title">Get a sample call</p>
+      <p class="sample-call-lede">Hear your companion yourself. Enter your name and number, and your companion will call you for a short chat, under a minute.</p>
+      <div id="sample-soon" class="sample-soon" hidden>
+        <p>Sample calls are opening soon. <a href="#join">Join the waitlist.</a></p>
+      </div>
+      <form id="sample-form" novalidate hidden>
+        <label for="sample-name">First name</label>
+        <input id="sample-name" name="first_name" autocomplete="given-name" maxlength="30" required>
+        <label for="sample-phone">US phone number</label>
+        <input id="sample-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="(201) 555-0123" required>
+        <label class="check" for="sample-consent">
+          <input id="sample-consent" name="consent" type="checkbox" required>
+          <span>I agree to receive one short automated AI call from My Dear Parent at this number. Calls may be recorded.</span>
+        </label>
+        <div class="hp" aria-hidden="true">
+          <label for="sample-company">Company</label>
+          <input id="sample-company" name="company" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="button full" type="submit">Call me now</button>
+        <p class="fine">One sample call per number. Available 9 AM to 8 PM Eastern.</p>
+      </form>
+      <p id="sample-status" class="sample-status" role="status" aria-live="polite"></p>
     </div>
     <p class="msg companion">Calling from My Dear Parent! Good morning, June!</p>
     <p class="msg parent">Oh... hello, dear.</p>
@@ -310,6 +334,23 @@
   <p class="booking-note fine">Reserving a spot saves a card through Stripe. Every plan starts with a free first week; after that, Regular is $19 a month, Daily is $39 a month, and More Time is $59 a month, plus any texting upgrade you choose. You can cancel before your free week ends and pay nothing.</p>
 </section>
 
+<section class="wrap section" id="introduce">
+  <div class="introduce">
+    <div>
+      <p class="eyebrow">Getting started</p>
+      <h2>How do I introduce the companion?</h2>
+      <p>You choose your companion's name. I named my mom's companion Francine. Most families keep the introduction simple: "This is my assistant. She'll call to check in with you."</p>
+      <p>If you like, you can be on the first call together, so your parent hears a familiar voice too.</p>
+    </div>
+    <figure class="intro-script">
+      <p class="letter-meta">Example introduction</p>
+      <p>"Mom, I'd like you to meet Francine. She's my assistant, and she'll call to check in with you."</p>
+      <p>"She'll give you a call now and then, just to say hello and see how you're doing."</p>
+      <p class="intro-guard">Your companion never pretends to be a person. If your parent asks, your companion says she's an AI helper you set up for them.</p>
+    </figure>
+  </div>
+</section>
+
 <section class="wrap faq section">
   <h2>Questions</h2>
   <details><summary>How much does My Dear Parent cost?</summary><p>Regular is $19/month for 3 calls a week, Daily is $39/month for a call every day, and More Time is $59/month for a longer call every day. All three include a free first week, texting, reminders, a weekly note, instant scam alerts to family, and call recordings plus text and email history with your parent's permission. See <a href="#pricing">pricing</a> for details.</p></details>
@@ -320,6 +361,7 @@
   <details><summary>What languages does My Dear Parent speak?</summary><p>Andrei first built the companion for his mom, who speaks Polish. For other families, we're starting with English. Spanish will follow later.</p></details>
   <details><summary>Will My Dear Parent alert me if something is wrong?</summary><p>Yes, if your parent brings a suspicious message or call to the companion and money or passwords may be involved, the companion alerts the family right away. My Dear Parent does not monitor your parent and is not an emergency service. In an emergency, call 911.</p></details>
   <details><summary>What reminders does the companion give?</summary><p>Everyday reminders, like appointments, birthdays or calling the grandkids. We leave medications to doctors and pharmacists.</p></details>
+  <details><summary>How do I introduce the companion?</summary><p>You choose your companion's name. Most families keep it simple: "This is my assistant. She'll call to check in with you." You can be on the first call together if you like. Your companion never pretends to be a person, so if your parent asks, your companion says she's an AI helper you set up for them.</p></details>
   <details><summary>How do I cancel?</summary><p>Cancel before the free week ends and you won't be charged. You can cancel anytime after that, too.</p></details>
 </section>
 </main>

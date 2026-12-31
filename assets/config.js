@@ -15,5 +15,8 @@ window.SITE_CONFIG = {
   founderName: "Andrei",
 
   // Set to false before publishing to hide the local review notice.
-  reviewMode: true
+  reviewMode: true,
+
+  // Sample-call backend (Railway). Test mode stays on until Andrei says otherwise.
+  sampleCallUrl: "https://mdp-sample-call-production.up.railway.app"
 };

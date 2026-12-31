@@ -74,6 +74,68 @@
     update();
   }
 
+
+  const sampleForm = document.getElementById("sample-form");
+  const sampleSoon = document.getElementById("sample-soon");
+  const sampleStatus = document.getElementById("sample-status");
+  if (sampleForm && sampleSoon && sampleStatus) {
+    const api = (cfg.sampleCallUrl || "").replace(/\/$/, "");
+    const testToken = (params.get("test") || "").slice(0, 200);
+    const setStatus = (text, kind) => {
+      sampleStatus.textContent = text;
+      sampleStatus.classList.toggle("is-error", kind === "error");
+      sampleStatus.classList.toggle("is-ok", kind === "ok");
+    };
+    const showSoon = () => { sampleForm.hidden = true; sampleSoon.hidden = false; };
+    if (!api) {
+      showSoon();
+    } else {
+      fetch(api + "/api/sample-call/status?test=" + encodeURIComponent(testToken))
+        .then((r) => r.json())
+        .then((d) => { if (d && d.enabled) sampleForm.hidden = false; else showSoon(); })
+        .catch(() => showSoon());
+    }
+    sampleForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = sampleForm.querySelector('button[type="submit"]');
+      const first = document.getElementById("sample-name").value.trim();
+      const phone = document.getElementById("sample-phone").value.trim();
+      const consent = document.getElementById("sample-consent").checked;
+      if (!first) return setStatus("Please enter your first name.", "error");
+      if (!phone) return setStatus("Please enter your US phone number.", "error");
+      if (!consent) return setStatus("Please check the box to agree to the sample call.", "error");
+      btn.disabled = true;
+      setStatus("Starting your call…", "");
+      try {
+        const res = await fetch(api + "/api/sample-call", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            first_name: first,
+            phone,
+            consent,
+            company: document.getElementById("sample-company").value,
+            test_token: testToken
+          })
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok) {
+          sampleForm.hidden = true;
+          setStatus(body.message || "Your companion is calling you now.", "ok");
+        } else if (body.code === "opening_soon") {
+          showSoon();
+          setStatus("", "");
+        } else {
+          setStatus(body.message || "Sorry, something went wrong. Please try again.", "error");
+          btn.disabled = false;
+        }
+      } catch {
+        setStatus("Sorry, we couldn't reach the calling service. Please try again in a moment.", "error");
+        btn.disabled = false;
+      }
+    });
+  }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     status.textContent = "";
