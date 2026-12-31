@@ -41,7 +41,7 @@
       return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
     };
     const update = () => {
-      const duration = Number.isFinite(callAudio.duration) && callAudio.duration > 0 ? callAudio.duration : 65;
+      const duration = Number.isFinite(callAudio.duration) && callAudio.duration > 0 ? callAudio.duration : 69;
       const current = callAudio.currentTime || 0;
       const playing = !callAudio.paused && !callAudio.ended;
       callPlay.classList.toggle("is-playing", playing);

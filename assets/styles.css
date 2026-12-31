@@ -138,3 +138,7 @@ details p{margin:12px 0 0;color:#51463b}
 .memory .eyebrow{color:#28594d;margin-bottom:0}
 .memory .memory-note{font-size:14px;color:#3e554b}
 @media(min-width:760px){.memory{grid-template-columns:.8fr 1.2fr;gap:40px;padding:34px;align-items:start}}
+
+.transcript-more{border-top:1px solid #eee2d1;border-bottom:0;padding:10px 0 0}
+.transcript-more summary{color:#28594d;font-size:14px;font-weight:650;cursor:pointer}
+.transcript-rest{margin-top:12px}

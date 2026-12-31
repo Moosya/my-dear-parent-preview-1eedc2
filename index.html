@@ -21,9 +21,9 @@
 <link rel="icon" href="assets/my-dear-parent-icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=2">
 <script src="assets/config.js" defer></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
 <div id="review" class="review">Preview, not live yet.</div>
@@ -59,21 +59,34 @@
           <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
         </span>
         <span class="audio-label"><span id="call-action">Play</span> morning call</span>
-        <span class="audio-time" id="call-time">1:05</span>
+        <span class="audio-time" id="call-time">1:09</span>
         <span class="audio-progress" aria-hidden="true"><span id="call-progress"></span></span>
       </button>
-      <audio id="call-audio" preload="metadata" playsinline><source src="assets/morning-call-sample.mp3" type="audio/mpeg"></audio>
+      <audio id="call-audio" preload="metadata" playsinline><source src="assets/morning-call-sample-v2.mp3" type="audio/mpeg"></audio>
       <p class="audio-caption" id="call-caption">Sample call. Voices and names are illustrative.</p>
       <p class="audio-caption" id="call-error" role="status" hidden></p>
-      <noscript><p class="audio-caption"><a href="assets/morning-call-sample.mp3">Listen to the sample call</a></p></noscript>
+      <noscript><p class="audio-caption"><a href="assets/morning-call-sample-v2.mp3">Listen to the sample call</a></p></noscript>
     </div>
-    <p class="msg companion">Calling from My Dear Parent. Good morning, June! Did those tomato seedlings ever come up?</p>
-    <p class="msg parent">Two of them did! The rest are taking their time.</p>
-    <p class="msg companion">Tomatoes do like to keep us waiting. Save me a story about the first ripe one.</p>
-    <div class="divider">Later that day, by text</div>
-    <p class="msg parent">Someone emailed saying my package is stuck and I have to pay a fee right now. Is that real?</p>
-    <p class="msg companion">That's a common scam. Real delivery companies don't email you asking for surprise fees. Please don't click the link. If you're expecting a package, read me the tracking number and we'll check it on the real UPS site together.</p>
-    <p class="msg companion">And if you already clicked or paid, tell me and I'll let Mark know right away so he can help.</p>
+    <p class="msg companion">Calling from My Dear Parent! Good morning, June!</p>
+    <p class="msg parent">Oh... hello, dear.</p>
+    <p class="msg companion">You sound a little quieter than usual today. Is something on your mind?</p>
+    <p class="msg parent">Karen called this morning. She had to cancel her visit on Sunday.</p>
+    <p class="msg companion">Oh, June, I'm sorry. I know how much you were looking forward to seeing her.</p>
+    <details class="transcript-more">
+    <summary>Read the rest of the call</summary>
+    <div class="transcript-rest">
+    <p class="msg parent">I really was. I'd even planned to bake her favorite apple pie.</p>
+    <p class="msg companion">That's disappointing. It's okay to feel a little let down.</p>
+    <p class="msg companion">You know who else loves that pie? Didn't you say Lily always asks for the crust?</p>
+    <p class="msg parent">She does! That girl could eat the whole pie herself.</p>
+    <p class="msg companion">Ha, I can just picture her! Maybe the two of you can bake one together soon.</p>
+    <p class="msg companion">Would you like me to let Karen know you'd love a call from her this week?</p>
+    <p class="msg parent">Yes, please! I'd really like to hear her voice.</p>
+    <p class="msg companion">Wonderful, I'll let Karen know. It was lovely talking with you, June. Take care!</p>
+    <p class="msg parent">You too, dear. Thank you for calling. Bye now!</p>
+    <p class="msg companion">Bye, June!</p>
+    </div>
+    </details>
     <figcaption>Illustrative conversation. Names and messages are made up.</figcaption>
   </figure>
 </section>
@@ -143,11 +156,11 @@
     </div>
     <figure class="letter">
       <p class="letter-meta">Your weekly note · Sample</p>
-      <h3>June had a chatty week</h3>
-      <p>June talked about her tomato seedlings and the neighbor's new puppy. When she received a suspicious package email, she and her companion checked the tracking number on the real delivery company's website.</p>
-      <p class="suggest"><strong>Coming up:</strong> June is meeting her neighbor for lunch on Thursday.</p>
-      <p class="suggest"><strong>Worth a closer look:</strong> June found her phone bill confusing this month.</p>
-      <p class="suggest"><strong>Something to ask her:</strong> How are the tomatoes doing?</p>
+      <h3>June's week with family</h3>
+      <p>June was disappointed when her daughter Karen had to cancel Sunday's visit. Talking about her granddaughter Lily and their family apple pie cheered her up, and she asked for Karen to give her a call this week.</p>
+      <p class="suggest"><strong>Coming up:</strong> June would love to bake an apple pie with Lily.</p>
+      <p class="suggest"><strong>Worth a closer look:</strong> June was looking forward to Sunday and was disappointed when the visit was canceled.</p>
+      <p class="suggest"><strong>Something to ask her:</strong> Did you and Lily pick a day to bake that apple pie?</p>
     </figure>
   </div>
 </section>
