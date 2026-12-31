@@ -195,3 +195,16 @@ details p{margin:12px 0 0;color:#51463b}
  .listen-example{padding:34px}
 }
 @media(max-width:380px){.plan{padding:22px}.texting,.listen{padding:20px}}
+
+.conversation-types{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:22px 0 0}
+.conversation-types li{border:1px solid rgba(255,248,236,.45);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:650;line-height:1.4}
+.personal{display:grid;gap:22px;margin-top:20px;padding:26px;border:1px solid #eadcc8;border-radius:20px;background:#fffdf8}
+.personal h3{font-size:clamp(27px,5vw,34px)}
+.personal p:last-child{margin-bottom:0}
+.privacy-promise{background:#f3e7d4;border-radius:16px;padding:22px}
+.privacy-promise .eyebrow{margin-bottom:12px}
+.privacy-promise h4{font:600 25px/1.2 Georgia,serif;margin:0 0 16px}
+.privacy-promise ul{padding-left:21px;margin:0}
+.privacy-promise li{margin-bottom:10px;font-size:16px;line-height:1.45}
+.privacy-promise li:last-child{margin-bottom:0}
+@media(min-width:760px){.personal{grid-template-columns:1.2fr .8fr;gap:40px;padding:34px;align-items:stretch}}
