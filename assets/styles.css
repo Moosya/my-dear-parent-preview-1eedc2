@@ -40,6 +40,7 @@ h3{font-size:23px}
 .button{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:12px 24px;border:2px solid #a34227;border-radius:999px;background:#a34227;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;line-height:1.2}
 .button:hover{background:#85341e;border-color:#85341e}
 .button:disabled{opacity:.65;cursor:wait}
+.button.is-done:disabled{cursor:default}
 .secondary{background:transparent;color:#a34227}
 .secondary:hover{background:#f8ead9;color:#85341e}
 .full{width:100%}

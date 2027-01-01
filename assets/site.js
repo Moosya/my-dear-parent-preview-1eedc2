@@ -352,6 +352,8 @@
         if (res.ok && body.ok) {
           status.textContent = body.message || "You're on the waitlist!";
           if (success) success.hidden = false;
+          button.textContent = "You're on the list";
+          button.classList.add("is-done");
         } else {
           status.textContent = body.message || "Could not join the waitlist right now. Please try again.";
           button.disabled = false;
