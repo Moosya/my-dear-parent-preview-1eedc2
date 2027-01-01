@@ -138,13 +138,15 @@
       label.appendChild(document.createTextNode(" " + textingDetails[tier].label));
       fieldset.appendChild(label);
     });
-    cf.appendChild(fieldset);
+    const textingAddonsEnabled = false; // Carrier registration pending; keep code path intact.
+    if (textingAddonsEnabled) cf.appendChild(fieldset);
 
     const total = document.createElement("p");
     total.className = "checkout-total";
     cf.appendChild(total);
     const updateTotal = () => {
-      const tier = cf.querySelector('input[name="texting_tier"]:checked').value;
+      const checked = cf.querySelector('input[name="texting_tier"]:checked');
+      const tier = textingAddonsEnabled && checked ? checked.value : "reserved";
       total.textContent = "After the free week: $" + (planDetails[plan].price + textingDetails[tier].price) + "/month";
     };
     cf.addEventListener("change", updateTotal);
