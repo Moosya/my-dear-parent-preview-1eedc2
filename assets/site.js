@@ -259,9 +259,9 @@
   }
 
   // Sample call form
-  const sampleForm = document.getElementById("sample-call-form");
-  const sampleSoon = document.getElementById("sample-call-soon");
-  const sampleStatus = document.getElementById("sample-call-status");
+  const sampleForm = document.getElementById("sample-form");
+  const sampleSoon = document.getElementById("sample-soon");
+  const sampleStatus = document.getElementById("sample-status");
   if (sampleForm && sampleSoon && sampleStatus) {
     const testToken = (params.get("test") || "").trim();
     const setStatus = (msg, cls) => {
@@ -283,7 +283,7 @@
     sampleForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = sampleForm.querySelector('button[type="submit"]');
-      const first = document.getElementById("sample-first-name").value.trim();
+      const first = document.getElementById("sample-name").value.trim();
       const phone = document.getElementById("sample-phone").value.trim();
       const consent = document.getElementById("sample-consent").checked;
       if (!first) return setStatus("Please enter your first name.", "error");
