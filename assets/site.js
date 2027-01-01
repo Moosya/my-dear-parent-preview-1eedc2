@@ -26,6 +26,26 @@
       body: JSON.stringify({ event_name, utm, referrer_host, path: window.location.pathname, properties })
     }).catch(() => {});
   };
+  const attributionCode = (value) => {
+    const code = (value || "").trim().toLowerCase();
+    return /^[a-z2-7]{8}$/.test(code) ? code : "";
+  };
+  const referralFromUrl = attributionCode(params.get("ref"));
+  let referredByCode = referralFromUrl;
+  try {
+    if (referralFromUrl) window.sessionStorage.setItem("mdp_referred_by", referralFromUrl);
+    else referredByCode = attributionCode(window.sessionStorage.getItem("mdp_referred_by"));
+  } catch {}
+  if (params.has("r")) {
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete("r");
+    try {
+      window.history.replaceState(window.history.state, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+    } catch {}
+  }
+  if (params.has("r") && params.get("r")) track("email_return", { code: params.get("r").slice(0, 32) });
+  if (params.has("ref") && params.get("ref")) track("ref_visit", { code: params.get("ref").slice(0, 32) });
+
   track("page_view");
 
   const form = document.getElementById("waitlist");
@@ -345,6 +365,7 @@
             loved_one_state: fd.get("loved_one_state"),
             plan_interest: selectedPlan,
             botcheck: Boolean(fd.get("botcheck")),
+            ...(referredByCode ? { referred_by_code: referredByCode } : {}),
             utm
           })
         });
