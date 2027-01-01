@@ -114,7 +114,7 @@
             first_name: first,
             phone,
             consent,
-            company: document.getElementById("sample-company").value,
+            zq_trap: document.getElementById("zq-trap").value,
             test_token: testToken
           })
         });
@@ -122,11 +122,15 @@
         if (res.ok && body.ok) {
           sampleForm.hidden = true;
           setStatus(body.message || "Your companion is calling you now.", "ok");
-        } else if (body.code === "opening_soon") {
-          showSoon();
-          setStatus("", "");
         } else {
-          setStatus(body.message || "Sorry, something went wrong. Please try again.", "error");
+          const fallback = {
+            bad_phone: "Please enter a valid US phone number with all 10 digits, including the area code.",
+            bad_name: "Please enter your first name using letters only.",
+            no_consent: "Please check the box to agree to the sample call."
+          };
+          const message = (typeof body.message === "string" && body.message.trim()) || fallback[body.code] || "Sorry, something went wrong. Please try again.";
+          if (body.code === "opening_soon") showSoon();
+          setStatus(message, "error");
           btn.disabled = false;
         }
       } catch {

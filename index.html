@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css?v=5">
 <script src="assets/config.js" defer></script>
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
 <div id="review" class="review">Preview, not live yet.</div>
@@ -58,21 +58,20 @@
       <div id="sample-soon" class="sample-soon" hidden>
         <p>Sample calls are opening soon. <a href="#join">Join the waitlist.</a></p>
       </div>
-      <form id="sample-form" novalidate hidden>
+      <form id="sample-form" autocomplete="on" novalidate hidden>
         <label for="sample-name">First name</label>
-        <input id="sample-name" name="first_name" autocomplete="given-name" maxlength="30" required>
+        <input id="sample-name" name="first_name" type="text" autocomplete="section-sample-call given-name" maxlength="30" required>
         <label for="sample-phone">US phone number</label>
-        <input id="sample-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="(201) 555-0123" required>
+        <input id="sample-phone" name="phone" type="tel" autocomplete="section-sample-call tel" inputmode="tel" maxlength="40" placeholder="(201) 555-0123" required>
         <label class="check" for="sample-consent">
           <input id="sample-consent" name="consent" type="checkbox" required>
           <span>I agree to receive one short automated AI call from My Dear Parent at this number. Calls may be recorded.</span>
         </label>
-        <div class="hp" aria-hidden="true">
-          <label for="sample-company">Company</label>
-          <input id="sample-company" name="company" tabindex="-1" autocomplete="off">
+        <div class="hp" hidden aria-hidden="true" style="display:none">
+          <input id="zq-trap" name="zq_trap" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
         <button class="button full" type="submit">Call me now</button>
-        <p class="fine">One sample call per number. Available 9 AM to 8 PM Eastern.</p>
+        <p class="fine">One sample call per number, plus one retry if we reach your voicemail. Available 9 AM to 8 PM Eastern.</p>
       </form>
       <p id="sample-status" class="sample-status" role="status" aria-live="polite"></p>
     </div>
