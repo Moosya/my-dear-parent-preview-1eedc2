@@ -231,7 +231,7 @@
   if (api && checkoutToken) {
     fetch(api + "/api/sample-call/status?test=" + encodeURIComponent(checkoutToken))
       .then((r) => r.ok ? r.json() : { enabled: false })
-      .then((d) => { privateCheckout = Boolean(d.enabled && d.test_mode); })
+      .then((d) => { privateCheckout = Boolean(d.enabled && d.test_mode && (typeof d.private_checkout === "boolean" ? d.private_checkout : true)); })
       .catch(() => { privateCheckout = false; });
   }
 
@@ -291,13 +291,36 @@
     };
     const showSoon = () => { sampleForm.hidden = true; sampleSoon.hidden = false; };
     const showForm = () => { sampleForm.hidden = false; sampleSoon.hidden = true; };
+    const hoursNotice = document.getElementById("sample-hours");
+    const closedMessage = "Sample calls are available between 9 AM and 8 PM Eastern. Please try again then.";
+    const easternHour = () => {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+        return Number(parts.find((p) => p.type === "hour").value) % 24;
+      } catch { return null; }
+    };
+    const isOpen = () => {
+      const hour = easternHour();
+      return hour === null ? true : hour >= 9 && hour < 20;
+    };
+    const showHours = (open) => {
+      if (!hoursNotice) return;
+      hoursNotice.textContent = open ? "" : closedMessage;
+      hoursNotice.hidden = open;
+    };
+    let hoursTimer = null;
 
     if (!api) {
       showSoon();
     } else {
       fetch(api + "/api/sample-call/status" + (testToken ? "?test=" + encodeURIComponent(testToken) : ""))
         .then((r) => r.ok ? r.json() : { enabled: false })
-        .then((d) => d.enabled ? showForm() : showSoon())
+        .then((d) => {
+          if (!d.enabled) return showSoon();
+          showForm();
+          showHours(typeof d.within_hours === "boolean" ? d.within_hours : isOpen());
+          hoursTimer = window.setInterval(() => showHours(isOpen()), 60000);
+        })
         .catch(showSoon);
     }
 
@@ -328,6 +351,7 @@
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {
           sampleForm.hidden = true;
+          if (hoursTimer) window.clearInterval(hoursTimer);
           setStatus(body.message || "Catherine is calling you now.", "ok");
         } else {
           const fallback = {
@@ -337,6 +361,7 @@
           };
           const message = (typeof body.message === "string" && body.message.trim()) || fallback[body.code] || "Sorry, something went wrong. Please try again.";
           if (body.code === "opening_soon") showSoon();
+          if (body.code === "closed") showHours(false);
           setStatus(message, "error");
           btn.disabled = false;
         }
