@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Set up Catherine for your loved one — My Dear Parent</title>
+  <title>Set up calls for your loved one — My Dear Parent</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/config.js" defer></script>
@@ -21,8 +21,8 @@
 
 <main class="wrap section" style="max-width:740px;padding-block:28px 64px">
   <p class="eyebrow">Step 2 of 2 · Family Intake</p>
-  <h1>Introduce your loved one to Catherine.</h1>
-  <p class="lede small">Tell us about your parent, grandparent, aunt, uncle, or loved one. The more you share, the better it gets. Nothing is scheduled until Catherine asks their permission on her first check-in.</p>
+  <h1>Tell us about your loved one.</h1>
+  <p class="lede small">Tell us about your parent, grandparent, aunt, uncle, or loved one. The more you share, the better it gets. Nothing is scheduled until we ask your loved one's permission during the first check-in.</p>
 
   <div class="form-card" style="margin-top:24px">
     <form id="intake-form">
@@ -66,8 +66,8 @@
       </select>
       <p class="fine" id="tz-preview" style="color:#28594d;font-weight:600;margin-top:6px" hidden></p>
 
-      <label for="companion_name">Companion's name <span>(Catherine by default)</span></label>
-      <input id="companion_name" name="companion_name" value="Catherine" maxlength="30">
+      <label for="companion_name">Preferred companion name <span>(optional)</span></label>
+      <input id="companion_name" name="companion_name" maxlength="30">
 
       <label for="best_call_times">Best times to call <span>(their local time)</span></label>
       <input id="best_call_times" name="best_call_times" placeholder="e.g., Mornings around 10 AM, or late afternoon around 4 PM" maxlength="200">
@@ -76,7 +76,7 @@
       <textarea id="interests" name="interests" rows="4" maxlength="1500" style="width:100%;padding:11px 12px;border:1px solid #cbbba4;border-radius:10px;font:inherit;background:#fff" placeholder="Gardening, classic movies, grandkids Maya and Leo, her dog Biscuit..."></textarea>
 
       <label for="topics_to_avoid">Topics to avoid <span>(optional)</span></label>
-      <textarea id="topics_to_avoid" name="topics_to_avoid" rows="2" maxlength="1000" style="width:100%;padding:11px 12px;border:1px solid #cbbba4;border-radius:10px;font:inherit;background:#fff" placeholder="Anything sensitive you'd prefer Catherine steer clear of"></textarea>
+      <textarea id="topics_to_avoid" name="topics_to_avoid" rows="2" maxlength="1000" style="width:100%;padding:11px 12px;border:1px solid #cbbba4;border-radius:10px;font:inherit;background:#fff" placeholder="Anything sensitive you'd prefer our companion to avoid"></textarea>
 
       <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
       <h3>Additional alert contact <span>(optional)</span></h3>
@@ -89,13 +89,13 @@
       <input id="alert_phone" name="alert_phone" type="tel" maxlength="30">
 
       <button class="button full" type="submit" style="margin-top:18px">Save intake details</button>
-      <p class="fine" style="margin-top:10px">Privacy-first: we store only what Catherine needs for warm, helpful conversations. You can request full data deletion anytime.</p>
+      <p class="fine" style="margin-top:10px">Privacy-first: we store only what is needed for warm, helpful conversations. You can request full data deletion anytime.</p>
     </form>
     <p id="intake-status" role="status" aria-live="polite" style="margin-top:14px;font-weight:600"></p>
     <div id="intake-next" hidden style="margin-top:18px;padding:16px;background:#f4efe4;border-radius:12px">
-      <h3 style="margin-top:0">Next steps before Catherine's first call</h3>
-      <p>1. Save Catherine's number on your loved one's phone as <strong>Catherine - My Dear Parent</strong>: <strong>+1 (908) 520-2759</strong>.</p>
-      <p>2. Give your loved one a quick heads-up that Catherine (an AI companion you set up for them) will call to say hello and ask if she may keep calling.</p>
+      <h3 style="margin-top:0">Next steps before the first call</h3>
+      <p>1. Save our calling number on your loved one's phone as <strong id="contact-name">My Dear Parent</strong>: <strong>+1 (908) 520-2759</strong>.</p>
+      <p>2. Give your loved one a quick heads-up that an AI companion you set up through My Dear Parent will call to say hello and ask for permission to continue calling.</p>
       <p class="fine" id="consent-script-box" style="white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px;border:1px solid #e2d8c5"></p>
     </div>
   </div>
@@ -126,13 +126,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   } catch {}
 
   stateSel.addEventListener("change", () => {
-    const tz = tzMap[stateSel.value];
-    if (tz) {
-      tzPreview.textContent = "Derived local time zone: " + tz;
-      tzPreview.hidden = false;
-    } else {
-      tzPreview.hidden = true;
-    }
+    tzPreview.hidden = true;
   });
 
   const form = document.getElementById("intake-form");
@@ -173,10 +167,8 @@ window.addEventListener("DOMContentLoaded", async () => {
       const body = await res.json().catch(() => ({}));
       if (res.ok && body.ok) {
         statusEl.style.color = "#28594d";
-        statusEl.textContent = "Saved! Local time zone set to " + body.timezone + ". " + body.next_step;
-        if (body.consent_preview && body.consent_preview.call_script) {
-          scriptBox.textContent = "Catherine's first-call permission script:\n\n" + body.consent_preview.call_script;
-        }
+        statusEl.textContent = "Saved! We'll schedule calls for your loved one's local time. " + body.next_step;
+        scriptBox.textContent = "On the first call, our companion will explain that she is an AI companion, that conversations are recorded, and ask your loved one for permission before any recurring calls begin.";
         nextEl.hidden = false;
       } else {
         statusEl.style.color = "#9c4128";
