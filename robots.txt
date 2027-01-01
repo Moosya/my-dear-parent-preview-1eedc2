@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /terms-draft.html
+Disallow: /privacy-draft.html
+Disallow: /intake.html
+Disallow: /portal.html
+
+Sitemap: https://mydearparent.com/sitemap.xml

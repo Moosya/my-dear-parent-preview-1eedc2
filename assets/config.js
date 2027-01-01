@@ -7,6 +7,6 @@ window.SITE_CONFIG = {
   // Approved founder credit.
   founderName: "Andrei",
 
-  // Set to false before publishing to hide the local review notice.
-  reviewMode: true
+  // Hide the homepage review notice.
+  reviewMode: false
 };
