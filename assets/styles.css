@@ -228,3 +228,15 @@ details p{margin:12px 0 0;color:#51463b}
 .intro-script p{font-size:18px}
 .intro-script .intro-guard{border-top:1px solid #eadcc8;padding-top:16px;margin-bottom:0;font-size:15px;color:#51463b}
 @media(min-width:760px){.introduce{grid-template-columns:1fr 1fr;gap:64px}}
+
+.waitlist-choice{background:#f3eadb;border-radius:10px;padding:10px 12px;color:#28594d;font-weight:600}
+.checkout-dialog{width:min(480px,calc(100% - 32px));max-height:calc(100vh - 32px);overflow:auto;border:0;border-radius:16px;padding:28px;background:#fff8ec;color:#302820;box-shadow:0 20px 60px rgba(48,40,32,.3)}
+.checkout-dialog::backdrop{background:rgba(48,40,32,.55)}
+.checkout-dialog h2{font-size:28px}
+.checkout-form label{display:block;margin:12px 0 4px;font-weight:600}
+.checkout-form input[type=text],.checkout-form input[type=email]{display:block;width:100%;padding:11px 12px;border:1px solid #cbbba4;border-radius:10px;font:inherit;background:#fff;color:inherit}
+.checkout-form fieldset{margin:20px 0 12px;padding:8px 14px 12px;border:1px solid #cbbba4;border-radius:10px}
+.checkout-form legend{font-weight:650;padding:0 4px}
+.checkout-form .checkout-texting-option{display:flex;align-items:center;gap:6px;font-weight:400;margin:10px 0;cursor:pointer}
+.checkout-total{font-weight:650}
+.checkout-dialog .checkout-cancel{display:block;margin-top:10px;text-align:center}

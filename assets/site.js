@@ -33,45 +33,186 @@
   const success = document.getElementById("success");
   const button = form ? form.querySelector('button[type="submit"]') : null;
 
-  // Checkout / Reserve flow (Stripe Hosted Checkout with graceful not-configured fallback).
-  document.querySelectorAll("[data-reserve]").forEach((el) => {
-    el.addEventListener("click", async (e) => {
+  // Public visitors use the waitlist. Hosted checkout is available only through the private test link.
+  const checkoutToken = (params.get("test") || "").trim();
+  const planDetails = {
+    regular: { name: "Regular", price: 19 },
+    daily: { name: "Daily", price: 39 },
+    more_time: { name: "More Time", price: 59 }
+  };
+  const textingDetails = {
+    reserved: { name: "Reserved", price: 0, label: "Reserved — included" },
+    average: { name: "Average", price: 20, label: "Average — +$20/month" },
+    chatty: { name: "Chatty", price: 50, label: "Chatty — +$50/month" }
+  };
+  let selectedPlan = "";
+  let privateCheckout = false;
+  let checkoutDialog = null;
+
+  const waitlistChoice = document.createElement("p");
+  waitlistChoice.className = "fine waitlist-choice";
+  waitlistChoice.id = "waitlist-plan-interest";
+  waitlistChoice.hidden = true;
+  waitlistChoice.setAttribute("aria-live", "polite");
+  if (form) form.insertBefore(waitlistChoice, form.firstChild);
+
+  function openCheckout(plan) {
+    if (!privateCheckout || !planDetails[plan]) return;
+    if (checkoutDialog) checkoutDialog.remove();
+
+    const dialog = document.createElement("dialog");
+    checkoutDialog = dialog;
+    dialog.className = "checkout-dialog";
+    dialog.id = "checkout-dialog";
+    dialog.setAttribute("aria-labelledby", "checkout-dialog-title");
+
+    const title = document.createElement("h2");
+    title.id = "checkout-dialog-title";
+    title.textContent = planDetails[plan].name + " — $" + planDetails[plan].price + "/month";
+    dialog.appendChild(title);
+
+    const intro = document.createElement("p");
+    intro.className = "fine";
+    intro.textContent = "Your first week is free.";
+    dialog.appendChild(intro);
+
+    const cf = document.createElement("form");
+    cf.className = "checkout-form";
+    dialog.appendChild(cf);
+
+    function field(labelText, name, type, required, value) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.id = "checkout-" + name;
+      input.name = name;
+      input.type = type;
+      input.required = required;
+      input.value = value || "";
+      input.maxLength = type === "email" ? 160 : 100;
+      input.autocomplete = type === "email" ? "email" : "name";
+      label.htmlFor = input.id;
+      label.textContent = labelText;
+      cf.appendChild(label);
+      cf.appendChild(input);
+    }
+    const valueOf = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    };
+    field("Your name (optional)", "name", "text", false, valueOf("name"));
+    field("Your email", "email", "email", true, valueOf("email"));
+
+    const fieldset = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = "Texting (optional upgrade)";
+    fieldset.appendChild(legend);
+    Object.keys(textingDetails).forEach((tier) => {
+      const label = document.createElement("label");
+      label.className = "checkout-texting-option";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "texting_tier";
+      radio.value = tier;
+      radio.checked = tier === "reserved";
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(" " + textingDetails[tier].label));
+      fieldset.appendChild(label);
+    });
+    cf.appendChild(fieldset);
+
+    const total = document.createElement("p");
+    total.className = "checkout-total";
+    cf.appendChild(total);
+    const updateTotal = () => {
+      const tier = cf.querySelector('input[name="texting_tier"]:checked').value;
+      total.textContent = "After the free week: $" + (planDetails[plan].price + textingDetails[tier].price) + "/month";
+    };
+    cf.addEventListener("change", updateTotal);
+    updateTotal();
+
+    const message = document.createElement("p");
+    message.className = "checkout-message";
+    message.setAttribute("role", "status");
+    message.setAttribute("aria-live", "polite");
+    cf.appendChild(message);
+
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "button full";
+    submit.textContent = "Continue to checkout";
+    cf.appendChild(submit);
+
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "button secondary full checkout-cancel";
+    cancel.textContent = "Back to plans";
+    cancel.addEventListener("click", () => dialog.close());
+    cf.appendChild(cancel);
+
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      if (checkoutDialog === dialog) checkoutDialog = null;
+    });
+
+    cf.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const note = el.parentElement.querySelector(".reserve-note");
-      const emailInput = document.getElementById("email");
-      const nameInput = document.getElementById("name");
-      const stateInput = document.getElementById("loved_one_state");
-      const email = emailInput ? emailInput.value.trim() : "";
-      if (!email) {
-        if (note) note.textContent = "Enter your email in the form above first, then click Reserve your spot.";
-        if (emailInput) emailInput.focus();
-        return;
-      }
-      if (note) note.textContent = "Checking checkout availability…";
+      if (submit.disabled) return;
+      submit.disabled = true;
+      message.textContent = "Opening checkout…";
       try {
+        const fd = new FormData(cf);
         const res = await fetch(api + "/api/checkout/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            email,
-            name: nameInput ? nameInput.value.trim() : "",
-            loved_one_state: stateInput ? stateInput.value : "",
-            plan_level: el.dataset.plan || "daily",
-            texting_tier: el.dataset.texting || "reserved",
+            email: String(fd.get("email") || "").trim(),
+            name: String(fd.get("name") || "").trim(),
+            loved_one_state: valueOf("loved_one_state"),
+            plan_level: plan,
+            texting_tier: fd.get("texting_tier") || "reserved",
+            test_token: checkoutToken,
             utm
           })
         });
         const body = await res.json().catch(() => ({}));
-        if (res.ok && body.ok && body.checkout_url) {
+        if (res.ok && body.ok && body.checkout_url && /^https:\/\/checkout\.stripe\.com\//.test(body.checkout_url)) {
           window.location.href = body.checkout_url;
-        } else if (note) {
-          note.textContent = body.message || "Online checkout is opening soon. You're on the waitlist and we'll email you when your spot opens.";
+        } else {
+          message.textContent = body.message || "Could not open checkout. Please try again.";
+          submit.disabled = false;
         }
       } catch {
-        if (note) note.textContent = "Online checkout is opening soon. We'll email you when your spot opens.";
+        message.textContent = "Could not open checkout. Please try again.";
+        submit.disabled = false;
       }
     });
+
+    document.body.appendChild(dialog);
+    dialog.showModal();
+  }
+
+  document.querySelectorAll("[data-plan]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const plan = el.dataset.plan;
+      if (!planDetails[plan]) return;
+      track("plan_click", { plan_interest: plan, mode: privateCheckout ? "private_test" : "public" });
+      if (privateCheckout) {
+        e.preventDefault();
+        openCheckout(plan);
+        return;
+      }
+      selectedPlan = plan;
+      waitlistChoice.textContent = "You're interested in " + planDetails[plan].name + " ($" + planDetails[plan].price + "/month). Join the waitlist and we'll note your choice.";
+      waitlistChoice.hidden = false;
+    });
   });
+
+  if (api && checkoutToken) {
+    fetch(api + "/api/sample-call/status?test=" + encodeURIComponent(checkoutToken))
+      .then((r) => r.ok ? r.json() : { enabled: false })
+      .then((d) => { privateCheckout = Boolean(d.enabled && d.test_mode); })
+      .catch(() => { privateCheckout = false; });
+  }
 
   // Audio sample player
   const callAudio = document.getElementById("call-audio");
@@ -202,6 +343,7 @@
             parent_first_name: fd.get("parent_first_name") || "",
             relationship: fd.get("relationship"),
             loved_one_state: fd.get("loved_one_state"),
+            plan_interest: selectedPlan,
             botcheck: Boolean(fd.get("botcheck")),
             utm
           })
