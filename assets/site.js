@@ -202,7 +202,7 @@
         return;
       }
       selectedPlan = plan;
-      waitlistChoice.textContent = "You're interested in " + planDetails[plan].name + " ($" + planDetails[plan].price + "/month). Join the waitlist and we'll note your choice.";
+      waitlistChoice.textContent = "You're interested in " + planDetails[plan].name + " ($" + planDetails[plan].price + "/month). Request early access and we'll note your choice.";
       waitlistChoice.hidden = false;
     });
   });
@@ -330,7 +330,7 @@
   if (form && button) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      status.textContent = "Joining the waitlist…";
+      status.textContent = "Requesting early access…";
       button.disabled = true;
       const fd = new FormData(form);
       try {
@@ -350,16 +350,16 @@
         });
         const body = await res.json().catch(() => ({}));
         if (res.ok && body.ok) {
-          status.textContent = body.message || "You're on the waitlist!";
+          status.textContent = body.message || "You're on the early access list!";
           if (success) success.hidden = false;
-          button.textContent = "You're on the list";
+          button.textContent = "You're on the early access list";
           button.classList.add("is-done");
         } else {
-          status.textContent = body.message || "Could not join the waitlist right now. Please try again.";
+          status.textContent = body.message || "Could not submit your early access request right now. Please try again.";
           button.disabled = false;
         }
       } catch {
-        status.textContent = "Could not reach the waitlist service. Please try again in a moment.";
+        status.textContent = "Could not reach the early access service. Please try again in a moment.";
         button.disabled = false;
       }
     });

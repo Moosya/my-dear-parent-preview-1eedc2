@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
   <title>Manage your subscription — My Dear Parent</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
@@ -23,6 +24,12 @@
   <p class="eyebrow">Customer Portal</p>
   <h1>Manage your plan.</h1>
   <p class="lede small">Enter the email you used at checkout and we'll send a one-time link to update your plan, texting level, or cancel anytime — no password required.</p>
+  <div class="form-card" id="portal-link-card" style="margin-top:24px" hidden>
+    <h2>Your billing link</h2>
+    <p>Continue to open your secure billing portal.</p>
+    <button class="button full" id="portal-open" type="button">Continue to billing portal</button>
+    <p id="portal-link-status" role="status" aria-live="polite"></p>
+  </div>
   <div class="form-card" style="margin-top:24px">
     <form id="portal-form">
       <label for="portal-email">Your email</label>
@@ -38,6 +45,35 @@ window.addEventListener("DOMContentLoaded", () => {
   const api = ((window.SITE_CONFIG && window.SITE_CONFIG.sampleCallUrl) || "").replace(/\/+$/, "");
   const form = document.getElementById("portal-form");
   const statusEl = document.getElementById("portal-status");
+  const linkToken = new URLSearchParams(window.location.search).get("token");
+  if (linkToken) {
+    const card = document.getElementById("portal-link-card");
+    const openButton = document.getElementById("portal-open");
+    const linkStatus = document.getElementById("portal-link-status");
+    card.hidden = false;
+    window.history.replaceState(null, "", window.location.pathname);
+    openButton.addEventListener("click", async () => {
+      openButton.disabled = true;
+      linkStatus.textContent = "Opening billing portal…";
+      try {
+        const res = await fetch(api + "/api/portal/open", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: linkToken }),
+          referrerPolicy: "no-referrer"
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok && body.portal_url && new URL(body.portal_url).protocol === "https:") {
+          window.location.assign(body.portal_url);
+          return;
+        }
+        linkStatus.textContent = body.message || "This portal link is invalid or expired. Please request a fresh link.";
+      } catch {
+        linkStatus.textContent = "Could not reach the billing service. Please request a fresh link and try again.";
+      }
+      openButton.disabled = false;
+    });
+  }
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     statusEl.textContent = "Requesting link…";
