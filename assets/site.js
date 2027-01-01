@@ -93,7 +93,7 @@
 
     const intro = document.createElement("p");
     intro.className = "fine";
-    intro.textContent = "Your first week is free.";
+    intro.textContent = referredByCode ? "You were referred by another family. If eligible, your first two weeks are free." : "Your first week is free.";
     dialog.appendChild(intro);
 
     const cf = document.createElement("form");
@@ -191,6 +191,7 @@
             plan_level: plan,
             texting_tier: fd.get("texting_tier") || "reserved",
             test_token: checkoutToken,
+            ...(referredByCode ? { referred_by_code: referredByCode } : {}),
             utm
           })
         });
