@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Set up Catherine for your loved one — My Dear Parent</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js" defer></script>
+</head>
+<body>
+<div class="review" id="review">Test mode — intake saves to test Postgres; no calls or texts are sent to real people.</div>
+<header class="wrap nav">
+  <a class="brand" href="index.html">
+    <img src="assets/my-dear-parent-icon.svg" alt="" width="34" height="34">
+    <span class="wordmark"><span>My <em>Dear</em> Parent</span><small>Parent Companions</small></span>
+  </a>
+  <a class="nav-link" href="portal.html">Manage plan</a>
+</header>
+
+<main class="wrap section" style="max-width:740px;padding-block:28px 64px">
+  <p class="eyebrow">Step 2 of 2 · Family Intake</p>
+  <h1>Introduce your loved one to Catherine.</h1>
+  <p class="lede small">Tell us about your parent, grandparent, aunt, uncle, or loved one. The more you share, the better it gets. Nothing is scheduled until Catherine asks their permission on her first check-in.</p>
+
+  <div class="form-card" style="margin-top:24px">
+    <form id="intake-form">
+      <h3 style="margin-top:0">Your details</h3>
+      <label for="family_name">Your name</label>
+      <input id="family_name" name="family_name" required maxlength="100" autocomplete="name">
+
+      <label for="family_email">Your email</label>
+      <input id="family_email" name="family_email" type="email" required maxlength="160" autocomplete="email">
+
+      <label for="family_phone">Your mobile number <span>(for instant scam alerts)</span></label>
+      <input id="family_phone" name="family_phone" type="tel" maxlength="30" placeholder="+1 (555) 234-5678">
+
+      <label for="relationship">You're signing up for your…</label>
+      <select id="relationship" name="relationship" required>
+        <option value="" disabled selected>Choose one</option>
+        <option>Mom</option>
+        <option>Dad</option>
+        <option>Mother-in-law or father-in-law</option>
+        <option>Grandparent</option>
+        <option>Aunt or uncle</option>
+        <option>Other loved one</option>
+      </select>
+
+      <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
+      <h3>Your loved one</h3>
+
+      <label for="loved_one_first_name">Their first name</label>
+      <input id="loved_one_first_name" name="loved_one_first_name" required maxlength="40" autocomplete="off">
+
+      <label for="loved_one_phone">Their phone number</label>
+      <input id="loved_one_phone" name="loved_one_phone" type="tel" required maxlength="30" placeholder="+1 (555) 987-6543" autocomplete="off">
+
+      <label for="loved_one_email">Their email <span>(optional)</span></label>
+      <input id="loved_one_email" name="loved_one_email" type="email" maxlength="160" autocomplete="off">
+
+      <label for="loved_one_state">Which state does your loved one live in?</label>
+      <p class="fine" id="tz-help" style="margin:4px 0 6px">So your companion calls at the right local time.</p>
+      <select id="loved_one_state" name="loved_one_state" aria-describedby="tz-help" required>
+        <option value="" disabled selected>Choose a state</option>
+      </select>
+      <p class="fine" id="tz-preview" style="color:#28594d;font-weight:600;margin-top:6px" hidden></p>
+
+      <label for="companion_name">Companion's name <span>(Catherine by default)</span></label>
+      <input id="companion_name" name="companion_name" value="Catherine" maxlength="30">
+
+      <label for="best_call_times">Best times to call <span>(their local time)</span></label>
+      <input id="best_call_times" name="best_call_times" placeholder="e.g., Mornings around 10 AM, or late afternoon around 4 PM" maxlength="200">
+
+      <label for="interests">Interests, favorite stories, family names <span>(the more you share, the better it gets)</span></label>
+      <textarea id="interests" name="interests" rows="4" maxlength="1500" style="width:100%;padding:11px 12px;border:1px solid #cbbba4;border-radius:10px;font:inherit;background:#fff" placeholder="Gardening, classic movies, grandkids Maya and Leo, her dog Biscuit..."></textarea>
+
+      <label for="topics_to_avoid">Topics to avoid <span>(optional)</span></label>
+      <textarea id="topics_to_avoid" name="topics_to_avoid" rows="2" maxlength="1000" style="width:100%;padding:11px 12px;border:1px solid #cbbba4;border-radius:10px;font:inherit;background:#fff" placeholder="Anything sensitive you'd prefer Catherine steer clear of"></textarea>
+
+      <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
+      <h3>Additional alert contact <span>(optional)</span></h3>
+      <p class="fine">You're automatically included for scam alerts and the weekly note. Add a sibling or other family member if you'd like.</p>
+      <label for="alert_name">Name</label>
+      <input id="alert_name" name="alert_name" maxlength="100">
+      <label for="alert_email">Email</label>
+      <input id="alert_email" name="alert_email" type="email" maxlength="160">
+      <label for="alert_phone">Phone</label>
+      <input id="alert_phone" name="alert_phone" type="tel" maxlength="30">
+
+      <button class="button full" type="submit" style="margin-top:18px">Save intake details</button>
+      <p class="fine" style="margin-top:10px">Privacy-first: we store only what Catherine needs for warm, helpful conversations. You can request full data deletion anytime.</p>
+    </form>
+    <p id="intake-status" role="status" aria-live="polite" style="margin-top:14px;font-weight:600"></p>
+    <div id="intake-next" hidden style="margin-top:18px;padding:16px;background:#f4efe4;border-radius:12px">
+      <h3 style="margin-top:0">Next steps before Catherine's first call</h3>
+      <p>1. Save Catherine's number on your loved one's phone as <strong>Catherine - My Dear Parent</strong>: <strong>+1 (908) 520-2759</strong>.</p>
+      <p>2. Give your loved one a quick heads-up that Catherine (an AI companion you set up for them) will call to say hello and ask if she may keep calling.</p>
+      <p class="fine" id="consent-script-box" style="white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px;border:1px solid #e2d8c5"></p>
+    </div>
+  </div>
+</main>
+
+<script>
+window.addEventListener("DOMContentLoaded", async () => {
+  const api = ((window.SITE_CONFIG && window.SITE_CONFIG.sampleCallUrl) || "").replace(/\/+$/, "");
+  const stateSel = document.getElementById("loved_one_state");
+  const tzPreview = document.getElementById("tz-preview");
+  const statusEl = document.getElementById("intake-status");
+  const nextEl = document.getElementById("intake-next");
+  const scriptBox = document.getElementById("consent-script-box");
+  let tzMap = {};
+
+  try {
+    const r = await fetch(api + "/api/intake/state-timezones");
+    const d = await r.json();
+    if (d && d.states) {
+      tzMap = d.states;
+      Object.keys(tzMap).forEach((st) => {
+        const opt = document.createElement("option");
+        opt.value = st;
+        opt.textContent = st;
+        stateSel.appendChild(opt);
+      });
+    }
+  } catch {}
+
+  stateSel.addEventListener("change", () => {
+    const tz = tzMap[stateSel.value];
+    if (tz) {
+      tzPreview.textContent = "Derived local time zone: " + tz;
+      tzPreview.hidden = false;
+    } else {
+      tzPreview.hidden = true;
+    }
+  });
+
+  const form = document.getElementById("intake-form");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusEl.textContent = "Saving…";
+    const fd = new FormData(form);
+    const alertContacts = [];
+    if ((fd.get("alert_name") || "").trim()) {
+      alertContacts.push({
+        name: fd.get("alert_name").trim(),
+        email: (fd.get("alert_email") || "").trim() || null,
+        phone: (fd.get("alert_phone") || "").trim() || null,
+        role: "all"
+      });
+    }
+    const payload = {
+      family_name: fd.get("family_name"),
+      family_email: fd.get("family_email"),
+      family_phone: fd.get("family_phone") || null,
+      relationship: fd.get("relationship"),
+      loved_one_first_name: fd.get("loved_one_first_name"),
+      loved_one_phone: fd.get("loved_one_phone"),
+      loved_one_email: fd.get("loved_one_email") || null,
+      loved_one_state: fd.get("loved_one_state"),
+      companion_name: fd.get("companion_name") || "Catherine",
+      best_call_times: fd.get("best_call_times") || "",
+      interests: fd.get("interests") || "",
+      topics_to_avoid: fd.get("topics_to_avoid") || "",
+      alert_contacts: alertContacts
+    };
+    try {
+      const res = await fetch(api + "/api/intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok && body.ok) {
+        statusEl.style.color = "#28594d";
+        statusEl.textContent = "Saved! Local time zone set to " + body.timezone + ". " + body.next_step;
+        if (body.consent_preview && body.consent_preview.call_script) {
+          scriptBox.textContent = "Catherine's first-call permission script:\n\n" + body.consent_preview.call_script;
+        }
+        nextEl.hidden = false;
+      } else {
+        statusEl.style.color = "#9c4128";
+        statusEl.textContent = body.message || "Could not save intake details. Please check the fields and try again.";
+      }
+    } catch {
+      statusEl.style.color = "#9c4128";
+      statusEl.textContent = "Could not reach the server. Please try again in a moment.";
+    }
+  });
+});
+</script>
+</body>
+</html>

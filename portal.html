@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manage your subscription — My Dear Parent</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/config.js" defer></script>
+</head>
+<body>
+<div class="review">No passwords needed — we email you a one-time Stripe billing link.</div>
+<header class="wrap nav">
+  <a class="brand" href="index.html">
+    <img src="assets/my-dear-parent-icon.svg" alt="" width="34" height="34">
+    <span class="wordmark"><span>My <em>Dear</em> Parent</span><small>Parent Companions</small></span>
+  </a>
+  <a class="nav-link" href="index.html">Back to home</a>
+</header>
+
+<main class="wrap section" style="max-width:560px;padding-block:36px 72px">
+  <p class="eyebrow">Customer Portal</p>
+  <h1>Manage your plan.</h1>
+  <p class="lede small">Enter the email you used at checkout and we'll send a one-time link to update your plan, texting level, or cancel anytime — no password required.</p>
+  <div class="form-card" style="margin-top:24px">
+    <form id="portal-form">
+      <label for="portal-email">Your email</label>
+      <input id="portal-email" name="email" type="email" required maxlength="160" autocomplete="email">
+      <button class="button full" type="submit" style="margin-top:14px">Email me my portal link</button>
+    </form>
+    <p id="portal-status" role="status" aria-live="polite" style="margin-top:14px;font-weight:600"></p>
+  </div>
+</main>
+
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const api = ((window.SITE_CONFIG && window.SITE_CONFIG.sampleCallUrl) || "").replace(/\/+$/, "");
+  const form = document.getElementById("portal-form");
+  const statusEl = document.getElementById("portal-status");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusEl.textContent = "Requesting link…";
+    try {
+      const res = await fetch(api + "/api/portal/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: document.getElementById("portal-email").value.trim() })
+      });
+      const body = await res.json().catch(() => ({}));
+      statusEl.style.color = res.ok ? "#28594d" : "#9c4128";
+      statusEl.textContent = body.message || "Please try again in a moment.";
+    } catch {
+      statusEl.style.color = "#9c4128";
+      statusEl.textContent = "Could not reach the billing service. Please try again shortly.";
+    }
+  });
+});
+</script>
+</body>
+</html>

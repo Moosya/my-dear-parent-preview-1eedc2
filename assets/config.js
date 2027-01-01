@@ -1,22 +1,12 @@
-// Swap these values before publishing. Nothing is connected yet.
+// My Dear Parent frontend configuration (TEST MODE).
 window.SITE_CONFIG = {
-  // TODO (form backend): Web3Forms endpoint. Replace TODO_WEB3FORMS_ACCESS_KEY with the key
-  // from a free Web3Forms account (https://web3forms.com/). For another JSON form backend,
-  // change formEndpoint and clear accessKey or adjust the payload in site.js.
-  formEndpoint: "",
-  accessKey: "",
-
-  // TODO (card reservation): paste a Stripe Payment Link for $19/month.
-  // Recommended: send the link only when a family is ready to start, so the free week
-  // starts with the first call. See README notes in ../companion-test-review/.
-  reservationUrl: "",
+  // Backend API (Railway — Postgres waitlist, Stripe Checkout, intake, portal, analytics, sample call).
+  // TEST_MODE stays on until Andrei explicitly approves going live.
+  sampleCallUrl: "https://mdp-sample-call-production.up.railway.app",
 
   // Approved founder credit.
   founderName: "Andrei",
 
   // Set to false before publishing to hide the local review notice.
-  reviewMode: true,
-
-  // Sample-call backend (Railway). Test mode stays on until Andrei says otherwise.
-  sampleCallUrl: "https://mdp-sample-call-production.up.railway.app"
+  reviewMode: true
 };
