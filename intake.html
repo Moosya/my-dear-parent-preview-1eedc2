@@ -135,8 +135,16 @@
       <input id="reminder2_notes" name="reminder2_notes" maxlength="500">
 
       <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
+      <fieldset id="weekly-report-choice" style="border:0;padding:0;margin:0">
+        <legend style="font-weight:600;margin-bottom:6px;padding:0">Your weekly report</legend>
+        <p class="fine">Sent every Sunday evening. You can change this anytime using the link in your report.</p>
+        <label style="display:block;margin:10px 0;font-weight:normal"><input type="radio" name="weekly_report_preference" value="brief" checked style="width:auto"> <strong>Brief</strong> <span>(default)</span><br><span class="fine">A short recap of this week's conversations and how the calls went.</span></label>
+        <label style="display:block;margin:10px 0;font-weight:normal"><input type="radio" name="weekly_report_preference" value="detailed" style="width:auto"> <strong>Detailed</strong><br><span class="fine">Adds a four-week engagement trend, the best days and times to call, topics that sparked conversation, things to ask about, and suggestions for next week.</span></label>
+      </fieldset>
+
+      <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
       <h3>Additional alert contact <span>(optional)</span></h3>
-      <p class="fine">You're automatically included for scam alerts and the weekly note. Add a sibling or other family member if you'd like.</p>
+      <p class="fine">You're automatically included for scam alerts and the weekly report. Add a sibling or other family member if you'd like.</p>
       <label for="alert_name">Name</label>
       <input id="alert_name" name="alert_name" maxlength="100">
       <label for="alert_email">Email</label>
@@ -213,6 +221,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       best_call_times: fd.get("best_call_times") || "",
       interests: fd.get("interests") || "",
       topics_to_avoid: fd.get("topics_to_avoid") || "",
+      weekly_report_preference: fd.get("weekly_report_preference") || "brief",
       alert_contacts: alertContacts,
       reminders: [1, 2].map((n) => ({
         title: (fd.get("reminder" + n + "_title") || "").trim(),
