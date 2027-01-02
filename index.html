@@ -7,12 +7,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://mdp-sample-call-production.up.railway.app; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Dear Parent | Catherine phones your aging parent for a short friendly chat</title>
-<meta name="description" content="My Dear Parent is Parent Companions: Catherine, an AI companion, phones an aging parent or loved one for short friendly chats. She can mention appointments and errands you add, and when something sounds like a scam she explains the warning signs. Free first week, then from $19/month. Texting coming later.">
+<meta name="description" content="Catherine is an AI companion who phones an aging parent or loved one for short friendly chats. She can mention appointments and errands you add, and help spot scam warning signs. Free first week, then from $19/month. No app needed. Texting coming later.">
 <meta name="theme-color" content="#fff8ec">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Dear Parent">
 <meta property="og:title" content="My Dear Parent | Catherine phones your aging parent for a short friendly chat">
-<meta property="og:description" content="Parent Companions by phone. Catherine calls for short friendly chats, can mention appointments and errands you add, and helps your loved one spot scam warning signs. Free first week, then from $19/month.">
+<meta property="og:description" content="Catherine calls for short friendly chats, can mention appointments and errands you add, and helps your loved one spot scam warning signs. Free first week, then from $19/month.">
 <meta property="og:url" content="https://mydearparent.com/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="My Dear Parent | Catherine phones your aging parent for a short friendly chat">
@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/my-dear-parent-icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/styles.css?v=7">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,15 +49,12 @@
       "name": "My Dear Parent Parent Companions",
       "serviceType": "AI phone companionship for aging loved ones",
       "provider": { "@id": "https://mydearparent.com/#organization" },
-      "areaServed": {
-        "@type": "Country",
-        "name": "United States"
-      },
+      "areaServed": { "@type": "Country", "name": "United States" },
       "audience": {
         "@type": "Audience",
         "audienceType": "Adult children and families of aging parents and other loved ones"
       },
-      "description": "Catherine is an AI companion who phones an aging parent, grandparent, aunt, uncle, or other loved one for short friendly chats on a US phone number. English only at launch. Families can add appointments and errands for Catherine to mention during scheduled calls. When something sounds like a scam, she explains warning signs and encourages hanging up and verifying with a trusted number or family. Families receive a weekly email note and may receive an email alert if money, passwords, personal info, or something concerning comes up. Not a medical, emergency, or monitoring service.",
+      "description": "Catherine is an AI companion who phones an aging parent, grandparent, aunt, uncle, or other loved one for short friendly chats on a US phone number. Calls are in English for now. Families can add appointments and errands for Catherine to mention during scheduled calls. When something sounds like a scam, she explains warning signs and encourages hanging up and verifying with a trusted number or family. Families receive a weekly email note and may receive an email alert if money, passwords, personal info, or something concerning comes up. Calls are recorded. Not a medical, emergency, or monitoring service.",
       "offers": [
         {
           "@type": "Offer",
@@ -86,7 +83,7 @@
 }
 </script>
 <script src="assets/config.js" defer></script>
-<script src="assets/site.js?v=12" defer></script>
+<script src="assets/site.js?v=13" defer></script>
 </head>
 <body>
 <header class="wrap nav">
@@ -103,13 +100,13 @@
   <div class="hero-copy">
     <p class="eyebrow">Meet Catherine, a companion for your parent or loved one.</p>
     <h1>A warm voice that calls your parent or loved one, just to say hello.</h1>
-    <p class="lede">Catherine is an AI companion who phones your aging parent, grandparent, aunt, uncle, or other loved one for short friendly chats. She can mention appointments and errands you add, and when something sounds like a scam she explains the warning signs and encourages them to hang up and verify with a number they already trust—or check with family. You get a weekly email note so you know how they're doing.</p>
+    <p class="lede">Catherine is an AI companion who phones them for short friendly chats—and leaves you a weekly note so you know how they're doing.</p>
     <p class="distance">Whether you're 20 minutes away or 2,000 miles, you'll know how they're doing.</p>
     <div class="actions">
       <a class="button" href="#join">Request early access</a>
       <a class="text-link" href="#sample-call">Try a free sample call</a>
     </div>
-    <p class="fine">Free first week on every plan, then <a href="pricing.html">from $19/month</a>. No new app or device needed. English only at launch. US phone numbers. Texting coming later.</p>
+    <p class="fine">Free first week, then <a href="pricing.html">from $19/month</a>. No new app or device needed.</p>
   </div>
 
   <figure class="chat">
@@ -120,10 +117,8 @@
     </div>
     <div class="sample-call" id="sample-call">
       <p class="sample-call-title">Get a sample call</p>
-      <p class="sample-call-lede">Hear Catherine yourself. Enter your name and number, and she will call you for a short chat. Sample calls are open now.</p>
-      <div id="sample-soon" class="sample-soon" hidden>
-        <p>Sample calls aren't available right now. <a href="#join">Request early access</a> and we'll email you when your spot is ready.</p>
-      </div>
+      <p class="sample-call-lede">Hear Catherine yourself. Enter your name and number, and she will call you for a short chat.</p>
+      <div id="sample-soon" class="sample-soon" hidden aria-live="polite"></div>
       <p id="sample-hours" class="fine" role="status" aria-live="polite" hidden></p>
       <form id="sample-form" autocomplete="on" novalidate>
         <label for="sample-name">First name</label>
@@ -138,11 +133,11 @@
           <input id="zq-trap" name="zq_trap" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
         </div>
         <button class="button full" type="submit">Call me now</button>
-        <p class="fine">One sample call per number, plus one retry if we reach your voicemail. Available 9 AM to 8 PM Eastern. JavaScript is required to place the call.</p>
+        <p class="fine">One sample call per number, plus one retry if we reach your voicemail. Available 9 AM to 8 PM Eastern.</p>
       </form>
       <p id="sample-status" class="sample-status" role="status" aria-live="polite"></p>
     </div>
-    <p class="msg companion">Calling from My Dear Parent! Good morning, Ruth, this is Catherine!</p>
+    <p class="msg companion">Hi Ruth, this is Catherine, an AI companion from My Dear Parent. Just calling to say hello!</p>
     <p class="msg parent">Oh... hello, dear.</p>
     <p class="msg companion">You sound a little quieter than usual today. Is something on your mind?</p>
     <p class="msg parent">Karen called this morning. She had to cancel her visit on Sunday.</p>
@@ -155,9 +150,9 @@
     <p class="msg companion">You know who else loves that pie? Didn't you say Lily always asks for the crust?</p>
     <p class="msg parent">She does! That girl could eat the whole pie herself.</p>
     <p class="msg companion">Ha, I can just picture her! Maybe the two of you can bake one together soon.</p>
-    <p class="msg companion">Would you like me to let Karen know you'd love a call from her this week?</p>
+    <p class="msg companion">Would you like me to mention in the family's weekly note that you'd love a call from Karen this week?</p>
     <p class="msg parent">Yes, please! I'd really like to hear her voice.</p>
-    <p class="msg companion">Wonderful, I'll let Karen know. It was lovely talking with you, Ruth. Take care!</p>
+    <p class="msg companion">Of course—I'll include that in the note. It was lovely talking with you, Ruth. Take care!</p>
     <p class="msg parent">You too, dear. Thank you for calling. Bye now!</p>
     <p class="msg companion">Bye, Ruth!</p>
     </div>
@@ -170,8 +165,8 @@
   <div class="wrap">
     <div class="founder-story">
     <p>I'm Andrei, a busy son who worries about his mom. She lives on her own, not far away, but I can't be there all the time. Her first language is Polish. Every week used to bring something new: a scary scam call, an email "from her bank," a confusing phone bill. Back then, I used to miss her calls when I was busy, and I never knew how she was doing between visits.</p>
-    <p>So I built her a companion. Now Catherine calls her for a short, friendly chat, can mention appointments and errands I've added, and when something sounds like a scam she explains the warning signs and encourages Mom to hang up and call back on a number she already trusts—or check with me. The companion looks out for me, too. Each week I get a short note on how she's doing, what's on her mind, and anything worth a closer look, so I know when to call and what to ask about. If money, passwords, or something concerning comes up on a call, I hear about it soon after.</p>
-    <p>My Dear Parent is that same companion, for your mom or dad, and for you.</p>
+    <p>So I built her a companion that calls for friendly chats and keeps me posted. That experience became My Dear Parent.</p>
+    <p>My Dear Parent is that same idea, for your mom or dad, and for you.</p>
     <p class="founder">— <span data-founder>Andrei</span></p>
     </div>
   </div>
@@ -179,36 +174,36 @@
 
 <section class="wrap section" id="how">
   <p class="eyebrow">How My Dear Parent works</p>
-  <h2>Good company for them.<br>Know how they're really doing, every week.</h2>
-  <p class="lede small">Catherine phones your loved one on a schedule you choose. She can mention appointments and errands you add, help them spot scam warning signs, and leave you a Sunday evening email note—plus an alert if money, passwords, or something concerning comes up.</p>
+  <h2>Good company for them.<br>A clearer picture for you.</h2>
+  <p class="lede small">Catherine calls on a schedule you choose. You get a short note each Sunday evening—and a quicker email if something concerning comes up.</p>
   <ul class="features" aria-label="Features">
     <li>Friendly phone calls from Catherine</li>
     <li>Appointments and errands mentioned on calls</li>
     <li>Help spotting scam warning signs</li>
     <li>Consent before recurring calls begin</li>
     <li>A weekly email note for you</li>
-    <li>Call recordings, with your loved one's permission</li>
+    <li>Calls are recorded, and she says so</li>
   </ul>
   <div class="cards">
     <article class="card">
       <span class="num">01</span>
       <h3>Calls on the schedule you choose</h3>
-      <p>Catherine calls your parent or loved one for short, friendly chats about everyday things: a few times a week or every day, around their preferred time between 9 AM and 8 PM in their local time.</p>
+      <p>Catherine calls for short, friendly chats a few times a week or every day, around your loved one's preferred time between 9 AM and 8 PM in their local time.</p>
     </article>
     <article class="card">
       <span class="num">02</span>
       <h3>Appointments and errands on the call</h3>
-      <p>You can add appointments and errands for your loved one. Catherine mentions upcoming ones during her scheduled calls. She does not place separate timed reminder calls.</p>
+      <p>Add the appointments and errands that matter. Catherine brings them up during her scheduled chats—not as separate reminder calls.</p>
     </article>
     <article class="card">
       <span class="num">03</span>
       <h3>Help spotting scam warning signs</h3>
-      <p>When something sounds like a scam, Catherine explains the warning signs and encourages your loved one to hang up and verify by calling the real organization at a number they already trust—from a card, statement, or their own contacts—or to check with family. She does not look things up or verify on their behalf. If money, passwords, or personal info may be involved, the family gets an email alert soon after the call.</p>
+      <p>When something sounds like a scam, Catherine explains the warning signs and encourages them to hang up and call the organization back on a number they already trust—from a card, a statement, or their own contacts—or to check with family. She doesn't look things up or verify for them. If money, passwords, or personal info may be involved, you get an email alert soon after.</p>
     </article>
     <article class="card">
       <span class="num">04</span>
       <h3>A weekly note, and alerts when needed</h3>
-      <p>On Sunday evening you get a short email summarizing the week's calls. If something concerning comes up—for example a fall, injury, severe confusion, or a suspected scam—you get an email alert soon after that call.</p>
+      <p>Sunday evening brings a short summary of the week's calls. If something concerning comes up—a fall, injury, severe confusion, or a suspected scam—you hear sooner.</p>
     </article>
   </div>
   <div class="memory">
@@ -217,28 +212,26 @@
       <h3>Catherine gets to know them.</h3>
     </div>
     <div>
-      <p>Every call builds on the last, so Catherine remembers family members' names, the garden, and what's coming up this week. As your loved one shares more, conversations become more personal, and the weekly notes give you a clearer picture of their everyday life.</p>
-      <p class="memory-note">Catherine remembers summaries of recent calls and the details you share. She can still forget or mix something up, and your loved one can correct the details.</p>
+      <p>She remembers summaries of recent calls and the details you share—family names, the garden, what's coming up—so conversations feel more personal. She can still forget or mix something up, and your loved one can set her straight.</p>
     </div>
   </div>
   <div class="personal">
     <div>
       <p class="eyebrow">Tell us about your loved one</p>
-      <h3>The more you share, the better the conversations get.</h3>
-      <p>Tell Catherine what your loved one loves, like baking, tennis, or a favorite show. Share family members' names and any topics they'd rather avoid. These details help make every call more personal and engaging.</p>
-      <p>You can add more details anytime by emailing <a href="mailto:hello@mydearparent.com">hello@mydearparent.com</a>.</p>
+      <h3>A little context goes a long way.</h3>
+      <p>Share what they love, family names, and topics they'd rather skip. Email more anytime at <a href="mailto:hello@mydearparent.com">hello@mydearparent.com</a>.</p>
     </div>
     <div class="privacy-promise">
       <p class="eyebrow">Our privacy promise</p>
       <h4>What you share stays personal.</h4>
       <ul>
-        <li>We use what you share only to talk with your loved one, write your updates, and, now and then, have our small team review conversations to make Catherine better.</li>
+        <li>We use it to talk with your loved one, write your updates, and occasionally review conversations to make Catherine better.</li>
         <li>We never sell it or share it with advertisers.</li>
-        <li>You can ask to pause calls or delete your data by emailing <a href="mailto:hello@mydearparent.com">hello@mydearparent.com</a>.</li>
+        <li>Ask us to pause calls or delete your data anytime at <a href="mailto:hello@mydearparent.com">hello@mydearparent.com</a>.</li>
       </ul>
     </div>
   </div>
-  <p class="fine" style="margin-top:22px"><a class="text-link" href="how-it-works.html">Read how consent, timing, and privacy work →</a></p>
+  <p class="fine" style="margin-top:22px"><a class="text-link" href="how-it-works.html">More on consent, timing, and privacy →</a></p>
 </section>
 
 <section class="section alt">
@@ -246,12 +239,12 @@
     <div>
       <p class="eyebrow">For you</p>
       <h2>One short note, once a week.</h2>
-      <p class="lede small">Every Sunday evening, your note brings you up to date on how your loved one is doing and what they shared in conversation. You'll know what's on their mind and anything worth a closer look, so every call home counts. That gives you something natural and specific to talk about when you next call.</p>
+      <p class="lede small">Every Sunday evening, a note catches you up on how they're doing and what they shared—so your next call home has something natural to pick up on.</p>
     </div>
     <figure class="letter">
       <p class="letter-meta">Your weekly note · Sample</p>
       <h3>Ruth's week with family</h3>
-      <p>Ruth was disappointed when her daughter Karen had to cancel Sunday's visit. Talking about her granddaughter Lily and their family apple pie cheered her up, and she asked for Karen to give her a call this week.</p>
+      <p>Ruth was disappointed when her daughter Karen had to cancel Sunday's visit. Talking about her granddaughter Lily and their family apple pie cheered her up, and she asked for the weekly note to mention that she'd love a call from Karen this week.</p>
       <p class="suggest"><strong>Coming up:</strong> Ruth would love to bake an apple pie with Lily.</p>
       <p class="suggest"><strong>Worth a closer look:</strong> Ruth was looking forward to Sunday and was disappointed when the visit was canceled.</p>
       <p class="suggest"><strong>Something to ask her:</strong> Did you and Lily pick a day to bake that apple pie?</p>
@@ -259,34 +252,17 @@
   </div>
 </section>
 
-<section class="wrap section" id="recordings">
-  <div class="listen">
-    <div>
-      <p class="eyebrow">Included with every level</p>
-      <h2>Hear the conversations, with permission.</h2>
-      <p>With your loved one's permission, your family can play back call recordings. Hear their voice, enjoy the stories, and find something lovely to talk about on your next call.</p>
-      <ul class="conversation-types" aria-label="Conversation history">
-        <li>Call recordings</li>
-      </ul>
-    </div>
-    <div class="listen-example">
-      <p class="listen-quote">Another chance to feel a little closer.</p>
-      <p>Calls open with a short notice that they're recorded, and you can share more about your loved one with Catherine so future conversations fit them even better.</p>
-    </div>
-  </div>
-</section>
-
 <section class="wrap section limits" id="limits">
   <h2>Companionship, and only companionship.</h2>
-  <p>Catherine is artificial intelligence and tells your loved one so. Your loved one agrees before recurring calls begin and can ask to stop. Before launch, we're adding a clear way for them to ask to stop on any later call; if they decline the first call, calls already stop and the family is emailed. They'll also know that your family can see call recordings with their permission, what goes into your weekly note, and when you'll receive an alert about something concerning.</p>
-  <p><strong>My Dear Parent does not monitor your loved one.</strong> My Dear Parent is not a medical, caregiving, emergency, or guaranteed scam-protection service. Calls are not monitored for emergencies, and we cannot be relied on to catch every problem or every scam. Catherine explains warning signs and encourages verifying with a trusted number or family—she does not look things up or verify on anyone's behalf. In an emergency, call 911. For health or money decisions, contact a qualified professional. Catherine gives no medical advice and never asks for financial details or passwords.</p>
+  <p>Catherine is AI, and she says so at the start of every call—along with a clear note that the call is recorded. Recurring calls begin only after a clear yes. If your loved one declines, calls stop and you're emailed. We're also making sure they can ask to stop on any later call.</p>
+  <p><strong>My Dear Parent does not monitor your loved one.</strong> This is not medical care, caregiving, emergency response, or guaranteed scam protection. We can't catch every problem. In an emergency, call 911. Catherine gives no medical advice and never asks for financial details or passwords.</p>
 </section>
 
 <section class="wrap section" id="pricing" aria-labelledby="pricing-title">
   <div class="pricing-head">
     <p class="eyebrow">Simple monthly plans</p>
     <h2 id="pricing-title">Choose the company that fits.</h2>
-    <p class="lede small">Try any level free for the first week. No new app or device needed. Public checkout isn't open yet—request early access and we'll email you when your spot is ready.</p>
+    <p class="lede small">Try any plan free for the first week. No new app or device needed. We're opening to a small group of families first.</p>
   </div>
   <div class="plans">
     <article class="plan-card plan">
@@ -300,8 +276,7 @@
         <li>Appointments and errands mentioned on calls</li>
         <li>Help spotting scam warning signs</li>
         <li>Weekly email note for your family</li>
-        <li>Email alerts if money, passwords, or something concerning comes up</li>
-        <li>Call recordings, with your loved one's permission</li>
+        <li>Email alerts when something concerning comes up</li>
       </ul>
       <a class="button secondary full" href="#join" data-plan="regular" aria-label="Request early access for Regular">Request early access</a>
     </article>
@@ -316,8 +291,7 @@
         <li>Appointments and errands mentioned on calls</li>
         <li>Help spotting scam warning signs</li>
         <li>Weekly email note for your family</li>
-        <li>Email alerts if money, passwords, or something concerning comes up</li>
-        <li>Call recordings, with your loved one's permission</li>
+        <li>Email alerts when something concerning comes up</li>
       </ul>
       <a class="button full" href="#join" data-plan="daily" aria-label="Request early access for Daily">Request early access</a>
     </article>
@@ -332,8 +306,7 @@
         <li>Appointments and errands mentioned on calls</li>
         <li>Help spotting scam warning signs</li>
         <li>Weekly email note for your family</li>
-        <li>Email alerts if money, passwords, or something concerning comes up</li>
-        <li>Call recordings, with your loved one's permission</li>
+        <li>Email alerts when something concerning comes up</li>
       </ul>
       <a class="button secondary full" href="#join" data-plan="more_time" aria-label="Request early access for More Time">Request early access</a>
     </article>
@@ -349,7 +322,7 @@
     </div>
     <p class="fine">Based on texts your loved one sends: Reserved, under 10 a day; Average, under 20 a day; Chatty, under 40 a day. All texting is subject to a fair-use limit.</p>
   </div>
-  <p class="fine" style="text-align:center;margin-top:22px">Texting is coming later. <a class="text-link" href="pricing.html">See full pricing, referrals, and billing →</a></p>
+  <p class="fine" style="text-align:center;margin-top:22px">Texting is coming later. <a class="text-link" href="pricing.html">See pricing, referrals, and billing →</a></p>
 </section>
 
 <section class="wrap section" id="join">
@@ -359,7 +332,7 @@
       <h2>Make friendly company part of their week.</h2>
       <p class="price">First week free<small>then from $19/month</small></p>
       <p><a class="text-link" href="pricing.html">Compare all three plans</a></p>
-      <p>We're starting in English, with US phone numbers. We're opening to a small group of families first, and we'll email you as soon as your spot is ready. Requesting early access is free. Public checkout is not open yet.</p>
+      <p>Calls are in English for now, on US phone numbers. We're opening to a small group of families first, and we'll email you when your spot is ready. Requesting early access is free.</p>
     </div>
     <div class="form-card">
       <!-- TODO: form endpoint and access key live in assets/config.js -->
@@ -452,7 +425,7 @@
     </div>
   </div>
   <p class="booking-note fine">Refer a family: they get two free weeks, and you get a free week of credit after their first payment goes through. Up to 12 free weeks a year.</p>
-  <p class="booking-note fine">Every plan starts with a free first week; after that, Regular is $19 a month, Daily is $39 a month, and More Time is $59 a month. Billing and cancellation will be through a Stripe billing portal.</p>
+  <p class="booking-note fine">Every plan starts with a free first week; after that, Regular is $19 a month, Daily is $39 a month, and More Time is $59 a month. Manage billing and cancellation in the Stripe billing portal.</p>
 </section>
 
 <section class="wrap section" id="introduce">
@@ -460,7 +433,7 @@
     <div>
       <p class="eyebrow">Getting started</p>
       <h2>How do I introduce Catherine?</h2>
-      <p>Your companion is Catherine by default. Most families keep the introduction simple: "This is my assistant. She'll call to check in with you."</p>
+      <p>Most families keep it simple: "This is my assistant. She'll call to check in with you."</p>
       <p>If you like, you can be on the first call together, so your loved one hears a familiar voice too.</p>
     </div>
     <figure class="intro-script">
@@ -474,17 +447,16 @@
 
 <section class="wrap faq section">
   <h2>Questions</h2>
-  <details><summary>How much does My Dear Parent cost?</summary><p>Regular is $19/month for 3 calls a week (Monday, Wednesday, Friday), Daily is $39/month for a call every day, and More Time is $59/month for a longer call every day. All three include a free first week, appointments and errands mentioned on calls, help spotting scam warning signs, a weekly email note, email alerts when needed, and call recordings with your loved one's permission. See <a href="pricing.html">pricing</a> for details. Public checkout is not open yet. Texting is coming later.</p></details>
-  <details><summary>Can I listen to my loved one's calls?</summary><p>Yes, with your loved one's permission. Every plan lets your family play back call recordings. Each call opens with a short notice that the call is being recorded.</p></details>
-  <details><summary>Does my parent or another loved one need a smartphone?</summary><p>No. Catherine calls regular US phones. No new app or device is needed.</p></details>
-  <details><summary>Is Catherine a real person?</summary><p>No. Catherine is artificial intelligence, and your loved one hears that from her at the start of every call.</p></details>
-  <details><summary>What languages does My Dear Parent speak?</summary><p>Andrei first built the companion for his mom, who speaks Polish. For other families, we're starting with English only.</p></details>
-  <details><summary>How do appointment and errand reminders work?</summary><p>You can add appointments and errands for your loved one. Catherine mentions upcoming ones during her scheduled calls. She does not place separate timed reminder calls. We leave medications to doctors and pharmacists.</p></details>
-  <details><summary>What happens if something sounds like a scam?</summary><p>Catherine explains the warning signs and encourages your loved one to hang up and verify by calling the real organization at a number they already trust—from a card, statement, or their own contacts—or to check with family. She does not look things up or verify on their behalf. If money, passwords, or personal info may be involved, the family gets an email alert soon after the call.</p></details>
-  <details><summary>Will My Dear Parent alert me if something is wrong?</summary><p>If something concerning comes up on a call—for example a fall, injury, severe confusion, or a suspected scam—or if money, passwords, or personal info may be involved, the family gets an email alert soon after that call. My Dear Parent does not monitor your loved one and is not an emergency service. It cannot be relied on to catch every problem. In an emergency, call 911.</p></details>
-  <details><summary>How do I introduce Catherine?</summary><p>Most families keep it simple: "This is my assistant. She'll call to check in with you." You can be on the first call together if you like. Catherine never pretends to be a person, so if your loved one asks, she says she's an AI helper you set up for them.</p></details>
-  <details><summary>How do I cancel or delete our data?</summary><p>Billing and cancellation will be through a Stripe billing portal. You can also ask to pause calls or delete your data by emailing <a href="mailto:hello@mydearparent.com">hello@mydearparent.com</a>. Cancel before the free week ends and you won't be charged.</p></details>
-  <p class="fine" style="margin-top:18px"><a class="text-link" href="faq.html">More questions adult children ask →</a></p>
+  <details><summary>How much does My Dear Parent cost?</summary><p>Regular is $19/month for three calls a week, Daily is $39/month for a call every day, and More Time is $59/month for a longer daily call. Every plan includes a free first week, appointments and errands mentioned on calls, help spotting scam warning signs, a weekly email note, and alerts when something concerning comes up. See <a href="pricing.html">pricing</a>. Texting is coming later.</p></details>
+  <details><summary>Are the calls recorded?</summary><p>Yes. Catherine says at the start of every call that she is an AI companion and that the call is recorded.</p></details>
+  <details><summary>Does my loved one need a smartphone?</summary><p>No. Catherine calls regular US phones. No new app or device is needed.</p></details>
+  <details><summary>Is Catherine a real person?</summary><p>No. She is artificial intelligence, and your loved one hears that from her at the start of every call.</p></details>
+  <details><summary>What languages does she speak?</summary><p>Calls are in English for now. Andrei first built a companion for his mom, who speaks Polish.</p></details>
+  <details><summary>How do appointment and errand reminders work?</summary><p>You add appointments and errands. Catherine mentions upcoming ones during her scheduled calls—not as separate reminder calls. Medications stay with doctors and pharmacists.</p></details>
+  <details><summary>What if something sounds like a scam?</summary><p>Catherine explains the warning signs and encourages hanging up and calling back on a number they already trust, or checking with family. She doesn't look things up or verify for them. If money, passwords, or personal info may be involved, you get an email alert soon after.</p></details>
+  <details><summary>Will I hear if something is wrong?</summary><p>If something concerning comes up on a call—or money, passwords, or personal info may be involved—you get an email alert soon after. This is not an emergency service, and we can't catch every problem. In an emergency, call 911.</p></details>
+  <details><summary>How do I cancel or delete our data?</summary><p>Manage billing and cancellation in the Stripe billing portal. To pause calls or delete your data, email <a href="mailto:hello@mydearparent.com">hello@mydearparent.com</a>. Cancel before the free week ends and you won't be charged.</p></details>
+  <p class="fine" style="margin-top:18px"><a class="text-link" href="faq.html">More questions →</a></p>
 </section>
 </main>
 
