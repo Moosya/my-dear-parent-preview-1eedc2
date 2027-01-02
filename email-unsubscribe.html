@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Emails from Catherine — My Dear Parent</title>
+<script src="assets/config.js" defer></script>
+</head>
+<body>
+<p id="status">Opening your email preferences…</p>
+<noscript><p>Please enable JavaScript to open this page, or reply STOP to any email from Catherine.</p></noscript>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const api = ((window.SITE_CONFIG && window.SITE_CONFIG.sampleCallUrl) || "").replace(/\/+$/, "");
+  const token = new URLSearchParams(window.location.search).get("token") || "";
+  if (!api || !token) {
+    document.getElementById("status").textContent = "This link is invalid. You can reply STOP to any email from Catherine, or contact hello@mydearparent.com.";
+    return;
+  }
+  window.location.replace(api + "/api/companion/email/unsubscribe?" + new URLSearchParams({token}).toString());
+});
+</script>
+</body>
+</html>

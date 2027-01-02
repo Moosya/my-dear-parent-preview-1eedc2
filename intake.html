@@ -55,8 +55,11 @@
 
       <label for="loved_one_phone">Their phone number</label>
       <input id="loved_one_phone" name="loved_one_phone" type="tel" required maxlength="30" placeholder="+1 (555) 987-6543" autocomplete="off">
+      <p class="fine" style="margin:8px 0 6px">Some phones quietly screen unknown numbers. Save Catherine's number, <strong>(908) 520-2759</strong>, in their phone and let them know to expect her call.</p>
+      <p style="margin:0 0 8px"><a class="button secondary" href="assets/my-dear-parent.vcf" download="my-dear-parent.vcf" style="min-height:42px;padding:10px 18px">Save contact</a></p>
 
       <label for="loved_one_email">Their email <span>(optional)</span></label>
+      <p class="fine" style="margin:4px 0 6px">If they opt in on their first call, Catherine can send short hello notes and reminders by email, and they can forward suspicious emails for a phishing check.</p>
       <input id="loved_one_email" name="loved_one_email" type="email" maxlength="160" autocomplete="off">
 
       <label for="loved_one_state">Which state does your loved one live in?</label>
@@ -79,6 +82,59 @@
       <textarea id="topics_to_avoid" name="topics_to_avoid" rows="2" maxlength="1000" style="width:100%;padding:11px 12px;border:1px solid #cbbba4;border-radius:10px;font:inherit;background:#fff" placeholder="Anything sensitive you'd prefer our companion to avoid"></textarea>
 
       <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
+      <h3>Reminders <span>(optional)</span></h3>
+      <p class="fine">Add up to two things coming up, like an appointment or a birthday. Catherine can send them by email (if your loved one opts in) or mention them naturally on a call. Please don't include medication doses.</p>
+      <label for="reminder1_title">Reminder</label>
+      <input id="reminder1_title" name="reminder1_title" maxlength="120" placeholder="e.g., Dentist appointment">
+      <label for="reminder1_date">Date</label>
+      <input id="reminder1_date" name="reminder1_date" type="date">
+      <label for="reminder1_time">Time <span>(optional, their local time)</span></label>
+      <input id="reminder1_time" name="reminder1_time" type="time">
+      <label for="reminder1_recurrence">Repeats</label>
+      <select id="reminder1_recurrence" name="reminder1_recurrence">
+        <option value="none">Does not repeat</option>
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+      <label for="reminder1_delivery_channel">How should Catherine share this?</label>
+      <select id="reminder1_delivery_channel" name="reminder1_delivery_channel">
+        <option value="auto">Automatic — email if they opt in, otherwise on calls</option>
+        <option value="email">By email</option>
+        <option value="call">On calls</option>
+      </select>
+      <label for="reminder1_send_time">Preferred email time <span>(optional, their local time)</span></label>
+      <input id="reminder1_send_time" name="reminder1_send_time" type="time">
+      <label for="reminder1_notes">Notes <span>(optional)</span></label>
+      <input id="reminder1_notes" name="reminder1_notes" maxlength="500">
+
+      <label for="reminder2_title">Second reminder <span>(optional)</span></label>
+      <input id="reminder2_title" name="reminder2_title" maxlength="120">
+      <label for="reminder2_date">Date</label>
+      <input id="reminder2_date" name="reminder2_date" type="date">
+      <label for="reminder2_time">Time <span>(optional, their local time)</span></label>
+      <input id="reminder2_time" name="reminder2_time" type="time">
+      <label for="reminder2_recurrence">Repeats</label>
+      <select id="reminder2_recurrence" name="reminder2_recurrence">
+        <option value="none">Does not repeat</option>
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+      <label for="reminder2_delivery_channel">How should Catherine share this?</label>
+      <select id="reminder2_delivery_channel" name="reminder2_delivery_channel">
+        <option value="auto">Automatic — email if they opt in, otherwise on calls</option>
+        <option value="email">By email</option>
+        <option value="call">On calls</option>
+      </select>
+      <label for="reminder2_send_time">Preferred email time <span>(optional, their local time)</span></label>
+      <input id="reminder2_send_time" name="reminder2_send_time" type="time">
+      <label for="reminder2_notes">Notes <span>(optional)</span></label>
+      <input id="reminder2_notes" name="reminder2_notes" maxlength="500">
+
+      <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
       <h3>Additional alert contact <span>(optional)</span></h3>
       <p class="fine">You're automatically included for scam alerts and the weekly note. Add a sibling or other family member if you'd like.</p>
       <label for="alert_name">Name</label>
@@ -94,7 +150,8 @@
     <p id="intake-status" role="status" aria-live="polite" style="margin-top:14px;font-weight:600"></p>
     <div id="intake-next" hidden style="margin-top:18px;padding:16px;background:#f4efe4;border-radius:12px">
       <h3 style="margin-top:0">Next steps before the first call</h3>
-      <p>1. Save our calling number on your loved one's phone as <strong id="contact-name">My Dear Parent</strong>: <strong>+1 (908) 520-2759</strong>.</p>
+      <p>1. Save Catherine's number, <strong>(908) 520-2759</strong>, in their phone as <strong id="contact-name">My Dear Parent</strong>, and let them know to expect her call. Some phones screen or silence unknown numbers—this simple step helps her get through.</p>
+      <p style="margin:0 0 14px"><a class="button secondary" href="assets/my-dear-parent.vcf" download="my-dear-parent.vcf" style="min-height:42px;padding:10px 18px">Save contact</a></p>
       <p>2. Give your loved one a quick heads-up that an AI companion you set up through My Dear Parent will call to say hello and ask for permission to continue calling.</p>
       <p class="fine" id="consent-script-box" style="white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px;border:1px solid #e2d8c5"></p>
     </div>
@@ -156,7 +213,16 @@ window.addEventListener("DOMContentLoaded", async () => {
       best_call_times: fd.get("best_call_times") || "",
       interests: fd.get("interests") || "",
       topics_to_avoid: fd.get("topics_to_avoid") || "",
-      alert_contacts: alertContacts
+      alert_contacts: alertContacts,
+      reminders: [1, 2].map((n) => ({
+        title: (fd.get("reminder" + n + "_title") || "").trim(),
+        date: (fd.get("reminder" + n + "_date") || "").trim(),
+        time: (fd.get("reminder" + n + "_time") || "").trim() || null,
+        recurrence: (fd.get("reminder" + n + "_recurrence") || "none").trim(),
+        delivery_channel: (fd.get("reminder" + n + "_delivery_channel") || "auto").trim(),
+        send_time: (fd.get("reminder" + n + "_send_time") || "").trim() || null,
+        notes: (fd.get("reminder" + n + "_notes") || "").trim()
+      })).filter((r) => r.title && r.date)
     };
     try {
       const res = await fetch(api + "/api/intake", {

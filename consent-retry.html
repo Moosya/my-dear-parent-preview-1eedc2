@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Another call from Catherine — My Dear Parent</title>
+<script src="assets/config.js" defer></script>
+</head>
+<body>
+<p id="status">Opening your confirmation page…</p>
+<noscript><p>Please enable JavaScript to open the confirmation page.</p></noscript>
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+  const api = ((window.SITE_CONFIG && window.SITE_CONFIG.sampleCallUrl) || "").replace(/\/+$/, "");
+  const token = new URLSearchParams(window.location.search).get("token") || "";
+  if (!api || !token) {
+    document.getElementById("status").textContent = "This link is invalid. Please contact hello@mydearparent.com.";
+    return;
+  }
+  window.location.replace(api + "/api/consent/retry?" + new URLSearchParams({token}).toString());
+});
+</script>
+</body>
+</html>

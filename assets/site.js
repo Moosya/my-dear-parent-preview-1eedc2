@@ -291,7 +291,20 @@
       sampleStatus.textContent = msg;
       sampleStatus.className = "sample-status" + (cls ? " " + cls : "");
     };
-    const showSoon = () => { sampleForm.hidden = true; sampleSoon.hidden = false; };
+    const showSoon = () => {
+      // Fallback copy is injected only when needed so crawlers don't read it in static HTML.
+      sampleSoon.replaceChildren();
+      const p = document.createElement("p");
+      p.append("Sample calls aren't available right now. ");
+      const link = document.createElement("a");
+      link.href = "#join";
+      link.textContent = "Request early access";
+      p.append(link);
+      p.append(" and we'll email you when your spot is ready.");
+      sampleSoon.append(p);
+      sampleForm.hidden = true;
+      sampleSoon.hidden = false;
+    };
     const showForm = () => { sampleForm.hidden = false; sampleSoon.hidden = true; };
     const hoursNotice = document.getElementById("sample-hours");
     const closedMessage = "Sample calls are available between 9 AM and 8 PM Eastern. Please try again then.";
