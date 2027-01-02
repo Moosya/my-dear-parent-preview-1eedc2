@@ -241,3 +241,25 @@ details p{margin:12px 0 0;color:#51463b}
 .checkout-form .checkout-texting-option{display:flex;align-items:center;gap:6px;font-weight:400;margin:10px 0;cursor:pointer}
 .checkout-total{font-weight:650}
 .checkout-dialog .checkout-cancel{display:block;margin-top:10px;text-align:center}
+
+.site-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 16px}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:18px}
+.footer-links a{color:#fff8ec;font-size:14px;font-weight:650;text-underline-offset:3px}
+.page-hero{padding-block:36px 18px;max-width:760px}
+.page-hero h1{font-size:clamp(34px,7vw,52px)}
+.page-answer{font-size:20px;line-height:1.45;color:#302820;margin:0 0 18px;padding:18px 20px;background:#e7eee5;border-radius:16px}
+.prose{max-width:760px;padding-bottom:64px}
+.prose h2{margin-top:1.4em}
+.prose h3{margin-top:1.2em}
+.prose ul,.prose ol{padding-left:1.2em;margin:0 0 1em}
+.prose li{margin-bottom:.55em}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;margin:18px 0 28px}
+.prose th,.prose td{border:1px solid #e4d3ba;padding:12px 14px;text-align:left;vertical-align:top}
+.prose th{background:#f3e7d4;font-weight:700}
+.prose .cite{font-size:13px;color:#66594b}
+.not-for{background:#fffdf8;border:1px solid #eadcc8;border-radius:18px;padding:22px;margin:22px 0}
+.page-cta{margin:28px 0 0;padding:22px;border-radius:18px;background:#f3e7d4}
+.page-cta p:last-child{margin-bottom:0}
+@media(max-width:700px){
+.site-links .nav-link:not(:last-child){display:none}
+}
