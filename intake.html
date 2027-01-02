@@ -57,6 +57,7 @@
       <input id="loved_one_phone" name="loved_one_phone" type="tel" required maxlength="30" placeholder="+1 (555) 987-6543" autocomplete="off">
 
       <label for="loved_one_email">Their email <span>(optional)</span></label>
+      <p class="fine" style="margin:4px 0 6px">If they opt in on their first call, Catherine can send short hello notes and reminders by email, and they can forward suspicious emails for a phishing check.</p>
       <input id="loved_one_email" name="loved_one_email" type="email" maxlength="160" autocomplete="off">
 
       <label for="loved_one_state">Which state does your loved one live in?</label>
@@ -80,7 +81,7 @@
 
       <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
       <h3>Reminders <span>(optional)</span></h3>
-      <p class="fine">Add up to two things coming up, like an appointment or a birthday. Catherine may mention one or two naturally on a call. Please don't include medication doses.</p>
+      <p class="fine">Add up to two things coming up, like an appointment or a birthday. Catherine can send them by email (if your loved one opts in) or mention them naturally on a call. Please don't include medication doses.</p>
       <label for="reminder1_title">Reminder</label>
       <input id="reminder1_title" name="reminder1_title" maxlength="120" placeholder="e.g., Dentist appointment">
       <label for="reminder1_date">Date</label>
@@ -95,6 +96,14 @@
         <option value="monthly">Monthly</option>
         <option value="yearly">Yearly</option>
       </select>
+      <label for="reminder1_delivery_channel">How should Catherine share this?</label>
+      <select id="reminder1_delivery_channel" name="reminder1_delivery_channel">
+        <option value="auto">Automatic — email if they opt in, otherwise on calls</option>
+        <option value="email">By email</option>
+        <option value="call">On calls</option>
+      </select>
+      <label for="reminder1_send_time">Preferred email time <span>(optional, their local time)</span></label>
+      <input id="reminder1_send_time" name="reminder1_send_time" type="time">
       <label for="reminder1_notes">Notes <span>(optional)</span></label>
       <input id="reminder1_notes" name="reminder1_notes" maxlength="500">
 
@@ -112,6 +121,14 @@
         <option value="monthly">Monthly</option>
         <option value="yearly">Yearly</option>
       </select>
+      <label for="reminder2_delivery_channel">How should Catherine share this?</label>
+      <select id="reminder2_delivery_channel" name="reminder2_delivery_channel">
+        <option value="auto">Automatic — email if they opt in, otherwise on calls</option>
+        <option value="email">By email</option>
+        <option value="call">On calls</option>
+      </select>
+      <label for="reminder2_send_time">Preferred email time <span>(optional, their local time)</span></label>
+      <input id="reminder2_send_time" name="reminder2_send_time" type="time">
       <label for="reminder2_notes">Notes <span>(optional)</span></label>
       <input id="reminder2_notes" name="reminder2_notes" maxlength="500">
 
@@ -199,6 +216,8 @@ window.addEventListener("DOMContentLoaded", async () => {
         date: (fd.get("reminder" + n + "_date") || "").trim(),
         time: (fd.get("reminder" + n + "_time") || "").trim() || null,
         recurrence: (fd.get("reminder" + n + "_recurrence") || "none").trim(),
+        delivery_channel: (fd.get("reminder" + n + "_delivery_channel") || "auto").trim(),
+        send_time: (fd.get("reminder" + n + "_send_time") || "").trim() || null,
         notes: (fd.get("reminder" + n + "_notes") || "").trim()
       })).filter((r) => r.title && r.date)
     };

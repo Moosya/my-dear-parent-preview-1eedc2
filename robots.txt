@@ -5,5 +5,6 @@ Disallow: /privacy-draft.html
 Disallow: /intake.html
 Disallow: /portal.html
 Disallow: /consent-retry.html
+Disallow: /email-unsubscribe.html
 
 Sitemap: https://mydearparent.com/sitemap.xml
