@@ -79,6 +79,43 @@
       <textarea id="topics_to_avoid" name="topics_to_avoid" rows="2" maxlength="1000" style="width:100%;padding:11px 12px;border:1px solid #cbbba4;border-radius:10px;font:inherit;background:#fff" placeholder="Anything sensitive you'd prefer our companion to avoid"></textarea>
 
       <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
+      <h3>Reminders <span>(optional)</span></h3>
+      <p class="fine">Add up to two things coming up, like an appointment or a birthday. Catherine may mention one or two naturally on a call. Please don't include medication doses.</p>
+      <label for="reminder1_title">Reminder</label>
+      <input id="reminder1_title" name="reminder1_title" maxlength="120" placeholder="e.g., Dentist appointment">
+      <label for="reminder1_date">Date</label>
+      <input id="reminder1_date" name="reminder1_date" type="date">
+      <label for="reminder1_time">Time <span>(optional, their local time)</span></label>
+      <input id="reminder1_time" name="reminder1_time" type="time">
+      <label for="reminder1_recurrence">Repeats</label>
+      <select id="reminder1_recurrence" name="reminder1_recurrence">
+        <option value="none">Does not repeat</option>
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+      <label for="reminder1_notes">Notes <span>(optional)</span></label>
+      <input id="reminder1_notes" name="reminder1_notes" maxlength="500">
+
+      <label for="reminder2_title">Second reminder <span>(optional)</span></label>
+      <input id="reminder2_title" name="reminder2_title" maxlength="120">
+      <label for="reminder2_date">Date</label>
+      <input id="reminder2_date" name="reminder2_date" type="date">
+      <label for="reminder2_time">Time <span>(optional, their local time)</span></label>
+      <input id="reminder2_time" name="reminder2_time" type="time">
+      <label for="reminder2_recurrence">Repeats</label>
+      <select id="reminder2_recurrence" name="reminder2_recurrence">
+        <option value="none">Does not repeat</option>
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+      <label for="reminder2_notes">Notes <span>(optional)</span></label>
+      <input id="reminder2_notes" name="reminder2_notes" maxlength="500">
+
+      <hr style="border:0;border-top:1px solid #e6dccb;margin:22px 0">
       <h3>Additional alert contact <span>(optional)</span></h3>
       <p class="fine">You're automatically included for scam alerts and the weekly note. Add a sibling or other family member if you'd like.</p>
       <label for="alert_name">Name</label>
@@ -156,7 +193,14 @@ window.addEventListener("DOMContentLoaded", async () => {
       best_call_times: fd.get("best_call_times") || "",
       interests: fd.get("interests") || "",
       topics_to_avoid: fd.get("topics_to_avoid") || "",
-      alert_contacts: alertContacts
+      alert_contacts: alertContacts,
+      reminders: [1, 2].map((n) => ({
+        title: (fd.get("reminder" + n + "_title") || "").trim(),
+        date: (fd.get("reminder" + n + "_date") || "").trim(),
+        time: (fd.get("reminder" + n + "_time") || "").trim() || null,
+        recurrence: (fd.get("reminder" + n + "_recurrence") || "none").trim(),
+        notes: (fd.get("reminder" + n + "_notes") || "").trim()
+      })).filter((r) => r.title && r.date)
     };
     try {
       const res = await fetch(api + "/api/intake", {
